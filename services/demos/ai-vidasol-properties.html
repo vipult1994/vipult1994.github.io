@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<!--
+  GenAI demo-chatbot template — Vipul Tiwari outreach (point 6, approved 2026-12-26)
+  HOW TO USE (per prospect, ~15 min):
+    1. Copy this file to demo-<business-slug>.html
+    2. Replace placeholders: VidaSol Properties, Real estate agency, Torrevieja, Talk to a human
+    3. Replace FAQ_DATA with 8-12 entries built ONLY from the business's public website.
+       Note the source page in a comment beside each entry while building.
+       No invented prices/services. No medical/legal advice — booking/info + handoff only.
+    4. Set SUGGESTED_QUESTIONS to 4-6 questions the demo can actually answer.
+    5. Test: each chip, one paraphrase, one off-topic/advice question (must fall back to handoff).
+  HONESTY: This is a scripted, FAQ-grounded demo concept — NOT a live AI model.
+  Never remove the "Demo concept" banner. Business name in plain text only;
+  no copied logos/photos/brand assets.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>VidaSol Properties — Assistant demo concept</title>
+<meta name="description" content="Demo concept assistant for VidaSol Properties (Real estate agency, Torrevieja), answering from its public website. Not live.">
+<style>
+  :root{
+    --accent:#0369a1; --accent-dark:#075985; --accent-soft:#e8f3fa;
+    --ink:#14201d; --muted:#5b6b66; --line:#dfe7e3;
+    --bg:#eef3f1; --card:#ffffff; --user:#0369a1; --bot:#f2f6f4;
+    --radius:18px; --shadow:0 18px 45px rgba(15,60,52,.16);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:linear-gradient(180deg,#e7f0ed 0%,var(--bg) 220px);
+    color:var(--ink); min-height:100dvh;
+    display:flex; align-items:stretch; justify-content:center;
+  }
+  .shell{width:100%; max-width:520px; display:flex; flex-direction:column; min-height:100dvh; background:var(--card)}
+  @media (min-width:640px){
+    body{align-items:center; padding:28px 16px}
+    .shell{min-height:min(820px,calc(100dvh - 56px)); border:1px solid var(--line);
+           border-radius:26px; box-shadow:var(--shadow); overflow:hidden}
+  }
+  /* Demo banner — never remove */
+  .demo-banner{
+    background:#fff7e0; color:#6b5310; border-bottom:1px solid #f0dfae;
+    font-size:12.5px; line-height:1.45; text-align:center; padding:9px 16px; font-weight:600;
+  }
+  .demo-banner span{font-weight:400}
+  header{
+    display:flex; align-items:center; gap:12px; padding:16px 18px 14px;
+    border-bottom:1px solid var(--line); background:var(--card);
+  }
+  .avatar{
+    width:44px;height:44px;border-radius:50%;flex:0 0 44px;
+    background:var(--accent); color:#fff; display:grid; place-items:center;
+    font-size:19px; font-weight:700; letter-spacing:.02em;
+  }
+  .head-text{min-width:0; flex:1}
+  .head-text h1{margin:0; font-size:17px; line-height:1.25; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .head-text p{margin:2px 0 0; font-size:13px; color:var(--muted); display:flex; align-items:center; gap:6px}
+  .dot{width:8px;height:8px;border-radius:50%;background:#22a06b;display:inline-block;flex:0 0 8px}
+  .handoff-btn{
+    flex:0 0 auto; border:1px solid var(--accent); color:var(--accent-dark); background:var(--accent-soft);
+    font:inherit; font-size:13px; font-weight:600; padding:8px 12px; border-radius:999px; cursor:pointer;
+  }
+  .handoff-btn:hover{background:#d7ece7}
+  .handoff-btn:focus-visible, .chip:focus-visible, .send:focus-visible, input:focus-visible{
+    outline:3px solid rgba(15,118,110,.35); outline-offset:2px;
+  }
+  main#chat{
+    flex:1; overflow-y:auto; padding:18px 16px 8px; display:flex; flex-direction:column; gap:10px;
+    scroll-behavior:smooth; -webkit-overflow-scrolling:touch;
+  }
+  .row{display:flex; max-width:88%}
+  .row.bot{align-self:flex-start}
+  .row.user{align-self:flex-end; flex-direction:row-reverse}
+  .bubble{
+    padding:11px 14px; border-radius:var(--radius); font-size:15px; line-height:1.5;
+    white-space:pre-wrap; overflow-wrap:anywhere;
+  }
+  .bot .bubble{background:var(--bot); border:1px solid var(--line); border-bottom-left-radius:6px}
+  .user .bubble{background:var(--user); color:#fff; border-bottom-right-radius:6px}
+  .bubble a{color:inherit; font-weight:600}
+  .typing{display:inline-flex; gap:5px; padding:14px 16px}
+  .typing i{width:7px;height:7px;border-radius:50%;background:#9db5ae;animation:blink 1.1s infinite}
+  .typing i:nth-child(2){animation-delay:.18s}.typing i:nth-child(3){animation-delay:.36s}
+  @keyframes blink{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-2px)}}
+  @media (prefers-reduced-motion:reduce){.typing i{animation:none} main#chat{scroll-behavior:auto}}
+  .chips{
+    display:flex; flex-wrap:wrap; gap:8px; padding:10px 16px 4px;
+  }
+  .chip{
+    font:inherit; font-size:13.5px; font-weight:550; cursor:pointer;
+    border:1px solid var(--line); background:#fff; color:var(--accent-dark);
+    padding:8px 13px; border-radius:999px;
+  }
+  .chip:hover{border-color:var(--accent); background:var(--accent-soft)}
+  form.composer{
+    display:flex; gap:9px; padding:12px 14px calc(12px + env(safe-area-inset-bottom));
+    border-top:1px solid var(--line); background:var(--card);
+  }
+  form.composer input{
+    flex:1; min-width:0; font:inherit; font-size:16px; /* 16px prevents iOS zoom */
+    padding:12px 15px; border:1px solid var(--line); border-radius:999px; background:#fbfcfc; color:var(--ink);
+  }
+  .send{
+    flex:0 0 auto; font:inherit; font-size:15px; font-weight:650; cursor:pointer;
+    border:0; border-radius:999px; padding:12px 19px; background:var(--accent); color:#fff;
+  }
+  .send:hover{background:var(--accent-dark)}
+  footer{
+    text-align:center; font-size:11.5px; color:var(--muted); line-height:1.5;
+    padding:0 18px calc(12px + env(safe-area-inset-bottom)); background:var(--card);
+  }
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="demo-banner" role="note">Demo concept — not live. Answers come from VidaSol Properties's public website. <span>Built for review; not connected to their systems.</span></div>
+
+  <header>
+    <div class="avatar" aria-hidden="true" id="avatarInitial">•</div>
+    <div class="head-text">
+      <h1 id="businessTitle">VidaSol Properties</h1>
+      <p><span class="dot" aria-hidden="true"></span>Buyer's agent · Costa Blanca & Costa Cálida · demo answers from the public FAQ</p>
+    </div>
+    <a class="handoff-btn" id="handoffBtn" href="mailto:info@vidasolproperties.com" style="text-decoration:none">Talk to a human</a>
+  </header>
+
+  <main id="chat" aria-live="polite" aria-label="Conversation"></main>
+
+  <nav class="chips" id="chips" aria-label="Suggested questions"></nav>
+
+  <form class="composer" id="composer" autocomplete="off">
+    <label class="sr-only" for="input">Ask a question</label>
+    <input id="input" type="text" placeholder="Ask about buying costs, NIE, mortgages…" maxlength="300">
+    <button class="send" type="submit">Send</button>
+  </form>
+
+  <footer>
+    Concept built by Vipul Tiwari from VidaSol Properties's public website.
+    The live version uses a real AI model grounded in your approved content, with lead capture and human handoff.
+  </footer>
+</div>
+
+<script>
+"use strict";
+/* ============================================================
+   CONFIG — replace per prospect. Public info only.
+   ============================================================ */
+var BUSINESS = {
+  name: "VidaSol Properties",
+  sector: "Real estate agency",
+  city: "Torrevieja",
+  handoffLabel: "Talk to a human",
+  handoffUrl: "mailto:info@vidasolproperties.com",
+  handoffText: "Of course — contact VidaSol Properties directly: info@vidasolproperties.com or +34 604 407 963 (Mon–Fri 10:00–18:00, other times by appointment). In the live version I'd pass this conversation on with your name, budget and preferred area so you get a personal reply.",
+  greeting: "Hi! I'm the demo assistant for VidaSol Properties, the independent buyer's agent for the southern Costa Blanca and Costa Cálida. I can answer buying-process questions from their public FAQ — costs, NIE, mortgages, timelines. For advice on your own situation I'll point you to VidaSol and their independent lawyer/tax adviser. What would you like to know?"
+};
+
+/* FAQ dataset: { q: canonical question, keywords: [...], a: answer }
+   Replace ALL sample entries below with answers sourced from the
+   prospect's public website (note the source page in a comment).
+   Booking/info only — never medical or legal advice. */
+var FAQ_DATA = [
+  {
+    "q": "Do I need to come to Spain to buy?",
+    "keywords": [
+      "come to spain",
+      "remotely",
+      "remote",
+      "power of attorney",
+      "not present",
+      "from abroad",
+      "without travelling",
+      "without traveling"
+    ],
+    "a": "No. Many clients visit to view properties, but the purchase itself can be completed entirely remotely: with a notarial power of attorney, your lawyer or tax representative can finalise the process on your behalf, including applying for the NIE number, signing the deed and registering the property. (Source: vidasolproperties.com/en/faq)"
+  },
+  {
+    "q": "How long does the buying process take?",
+    "keywords": [
+      "how long",
+      "timeline",
+      "weeks",
+      "how fast",
+      "duration",
+      "takes to buy"
+    ],
+    "a": "For a resale property, usually four to eight weeks from the accepted offer. For new build, the completion date depends on the development's construction schedule. VidaSol stays in contact with you, the lawyer and the selling party throughout. (Source: vidasolproperties.com/en/faq)"
+  },
+  {
+    "q": "What are the additional costs when buying in Spain?",
+    "keywords": [
+      "additional costs",
+      "extra costs",
+      "buying costs",
+      "transfer tax",
+      "itp",
+      "vat on new build",
+      "on top of",
+      "percentage"
+    ],
+    "a": "Allow roughly 10–13% on top of the purchase price for a resale property, and roughly 14–15% for new build. That covers transfer tax (ITP) on resale — 9% in the Valencia region (11% above €1,000,000) or 7.75% in Murcia — or 10% VAT plus stamp duty on new build, plus notary, land registry, legal support and connection costs. VidaSol's free calculator gives a figure for your own price; your lawyer confirms the exact amounts. (Source: vidasolproperties.com/en/faq)"
+  },
+  {
+    "q": "Can I get a mortgage as a non-resident?",
+    "keywords": [
+      "mortgage",
+      "loan",
+      "borrow",
+      "non-resident",
+      "non resident",
+      "bank finance",
+      "70%"
+    ],
+    "a": "Yes — Spanish banks provide mortgages to non-residents, generally up to 70% of the official valuation, at variable or fixed rates. You'll need an NIE number, a Spanish bank account and proof of income. VidaSol can put you in touch with mortgage advisers who specialise in foreign buyers. (Source: vidasolproperties.com/en/faq)"
+  },
+  {
+    "q": "Do buyers pay agency fees?",
+    "keywords": [
+      "agency fees",
+      "commission",
+      "how do you earn",
+      "buyer fees",
+      "pay you",
+      "your fee"
+    ],
+    "a": "No additional agency fees for buyers: on a successful purchase VidaSol receives commission from the selling party, the developer or a fellow agent, so your guidance comes without extra agency fees. They explain exactly how the arrangement works before you start. (Source: vidasolproperties.com/en/faq)"
+  },
+  {
+    "q": "What is a NIE number and do I need one?",
+    "keywords": [
+      "nie",
+      "nie number",
+      "identification number",
+      "tax number",
+      "need a nie"
+    ],
+    "a": "A NIE (Número de Identidad de Extranjero) is a personal identification number for foreigners in Spain, comparable to a tax ID. You need it to buy property, sign at the notary, pay taxes, open a Spanish bank account, arrange utilities and apply for a mortgage. Without one, a property can't be registered in your name. It's not a residence permit. (Source: vidasolproperties.com/en/faq)"
+  },
+  {
+    "q": "What is a contrato de arras?",
+    "keywords": [
+      "arras",
+      "preliminary contract",
+      "deposit contract",
+      "10% deposit",
+      "reservation contract"
+    ],
+    "a": "The contrato de arras is the preliminary purchase agreement, usually signed once agreement is reached. It sets out the purchase price, completion date and arrangements between buyer and seller, and a deposit of around 10% is often paid then. Because it has significant legal consequences, it's always checked by an independent lawyer. (Source: vidasolproperties.com/en/faq)"
+  },
+  {
+    "q": "Which regions do you operate in?",
+    "keywords": [
+      "regions",
+      "areas",
+      "where do you operate",
+      "costa blanca",
+      "costa calida",
+      "torrevieja",
+      "orihuela",
+      "alicante",
+      "cartagena"
+    ],
+    "a": "VidaSol works on the southern Costa Blanca and the Costa Cálida — broadly from Alicante down to Cartagena, including Torrevieja, Orihuela Costa, Pilar de la Horadada, San Pedro del Pinatar, Los Alcázares and Mar Menor. (Source: vidasolproperties.com/en/faq)"
+  },
+  {
+    "q": "Do I need a lawyer when buying?",
+    "keywords": [
+      "lawyer",
+      "legal check",
+      "independent lawyer",
+      "gestor",
+      "notary role",
+      "due diligence"
+    ],
+    "a": "VidaSol's FAQ says a tax representative, gestor or lawyer is indispensable in Spain: an independent lawyer checks ownership, debts, permits and contracts before you sign, at a cost of around 1% of the purchase price. The notary verifies identity and registers the transfer but doesn't represent your interests as buyer — hence the independent lawyer. (Source: vidasolproperties.com/en/faq)"
+  },
+  {
+    "q": "Can I rent out my property in Spain?",
+    "keywords": [
+      "rent out",
+      "letting",
+      "tourist licence",
+      "tourist license",
+      "airbnb",
+      "rental",
+      "holiday let"
+    ],
+    "a": "You can, but rules differ by region, municipality and property type: tourist letting requires a licence, and owners' association or town hall rules may also apply, so not every property is suitable. VidaSol checks letting possibilities during the purchase and can connect you with local partners for licences and management. For your own situation, confirm with them and a local adviser. (Source: vidasolproperties.com/en/faq)"
+  }
+];
+
+var SUGGESTED_QUESTIONS = [
+  "Do I need to come to Spain to buy?",
+  "What are the additional costs when buying in Spain?",
+  "Can I get a mortgage as a non-resident?",
+  "Do buyers pay agency fees?",
+  "What is a NIE number and do I need one?"
+];
+
+var FALLBACK_TEXT = "I don't have that in the public FAQ I was built from, so I won't guess — and I can't give legal or tax advice for your own situation. Please contact VidaSol Properties at info@vidasolproperties.com or +34 604 407 963, or tap \"Talk to a human\" above. In the live version I'd take your name and question and pass it on for a personal reply.";
+
+/* Topics that must always hand off (no medical/legal advice in demos). */
+var HANDOFF_ONLY_PATTERNS = [
+  /\b(diagnos\w*|symptom\w*|pain|hurts?|bleeding|infection|medication|prescription|treatment for me|should i take)\b/i,
+  /\b(legal advice|my case|sue|lawsuit|court deadline|liable|compensation claim)\b/i,
+  /\b(diagnostico|sintomas|dolor|medicacion|asesoramiento legal|mi caso|demanda)\b/i
+];
+
+/* ============================================================
+   MATCHING LOGIC (pure functions — unit-testable in Node)
+   ============================================================ */
+function normalizeText(s) {
+  return String(s || "")
+    .toLowerCase()
+    .normalize("NFD").replace(/[\u0300-\u036f]/g, "")  // strip accents (ES-friendly)
+    .replace(/[^a-z0-9\s]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function scoreEntry(queryNorm, entry) {
+  var score = 0;
+  var words = queryNorm.split(" ");
+  (entry.keywords || []).forEach(function (kw) {
+    var k = normalizeText(kw);
+    if (!k) return;
+    if (k.indexOf(" ") !== -1) {            // phrase keyword
+      if (queryNorm.indexOf(k) !== -1) score += 3;
+    } else if (words.indexOf(k) !== -1) {   // exact word
+      score += 2;
+    } else if (k.length >= 4 && queryNorm.indexOf(k) !== -1) { // stem-ish substring
+      score += 1;
+    }
+  });
+  // Small bonus when the query closely matches the canonical question.
+  var qWords = normalizeText(entry.q).split(" ").filter(function (w) { return w.length > 3; });
+  qWords.forEach(function (w) { if (words.indexOf(w) !== -1) score += 0.5; });
+  return score;
+}
+
+/* Returns { entry, score } for the best match, or null (→ fallback/handoff).
+   Threshold: at least one real keyword hit (score >= 2). */
+function findBestAnswer(query, faqData) {
+  var q = normalizeText(query);
+  if (!q) return null;
+  for (var i = 0; i < HANDOFF_ONLY_PATTERNS.length; i++) {
+    if (HANDOFF_ONLY_PATTERNS[i].test(query)) return null; // advice-seeking → handoff
+  }
+  var best = null, bestScore = 0;
+  (faqData || FAQ_DATA).forEach(function (entry) {
+    var s = scoreEntry(q, entry);
+    if (s > bestScore) { bestScore = s; best = entry; }
+  });
+  return bestScore >= 2 ? { entry: best, score: bestScore } : null;
+}
+
+function answerFor(query) {
+  var hit = findBestAnswer(query, FAQ_DATA);
+  return hit ? hit.entry.a : FALLBACK_TEXT;
+}
+
+/* ============================================================
+   UI (browser only — guarded so Node can load the logic above)
+   ============================================================ */
+if (typeof document !== "undefined") {
+  (function () {
+    var chat = document.getElementById("chat");
+    var chipsEl = document.getElementById("chips");
+    var form = document.getElementById("composer");
+    var input = document.getElementById("input");
+
+    var initial = (BUSINESS.name || "?").replace(/^\{\{.*\}\}$/, "A").trim().charAt(0).toUpperCase() || "A";
+    document.getElementById("avatarInitial").textContent = initial;
+
+    function scrollDown() { chat.scrollTop = chat.scrollHeight; }
+
+    function addBubble(text, who) {
+      var row = document.createElement("div");
+      row.className = "row " + who;
+      var bubble = document.createElement("div");
+      bubble.className = "bubble";
+      bubble.textContent = text; // textContent only — never inject HTML from data/input
+      row.appendChild(bubble);
+      chat.appendChild(row);
+      scrollDown();
+      return row;
+    }
+
+    function botReply(text) {
+      var typing = addBubble("", "bot");
+      typing.firstChild.className = "bubble typing";
+      typing.firstChild.innerHTML = "<i></i><i></i><i></i>";
+      setTimeout(function () {
+        typing.remove();
+        addBubble(text, "bot");
+      }, 550);
+    }
+
+    function ask(text) {
+      var q = String(text || "").trim();
+      if (!q) return;
+      addBubble(q, "user");
+      botReply(answerFor(q));
+    }
+
+    SUGGESTED_QUESTIONS.forEach(function (q) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "chip";
+      b.textContent = q;
+      b.addEventListener("click", function () { ask(q); });
+      chipsEl.appendChild(b);
+    });
+
+    document.getElementById("handoffBtn").addEventListener("click", function () {
+      addBubble(BUSINESS.handoffLabel, "user");
+      botReply(BUSINESS.handoffText);
+    });
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      ask(input.value);
+      input.value = "";
+      input.focus();
+    });
+
+    addBubble(BUSINESS.greeting, "bot");
+  })();
+}
+
+/* Node export for testing the matching logic (inert in browsers). */
+if (typeof module !== "undefined" && module.exports) {
+  module.exports = {
+    BUSINESS: BUSINESS, FAQ_DATA: FAQ_DATA, SUGGESTED_QUESTIONS: SUGGESTED_QUESTIONS,
+    FALLBACK_TEXT: FALLBACK_TEXT, normalizeText: normalizeText,
+    scoreEntry: scoreEntry, findBestAnswer: findBestAnswer, answerFor: answerFor
+  };
+}
+</script>
+</body>
+</html>

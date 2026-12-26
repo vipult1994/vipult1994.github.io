@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<!--
+  GenAI demo-chatbot template — Vipul Tiwari outreach (point 6, approved 2026-12-26)
+  HOW TO USE (per prospect, ~15 min):
+    1. Copy this file to demo-<business-slug>.html
+    2. Replace placeholders: SKNCode London Clinic, Aesthetic clinic, London, Talk to a human
+    3. Replace FAQ_DATA with 8-12 entries built ONLY from the business's public website.
+       Note the source page in a comment beside each entry while building.
+       No invented prices/services. No medical/legal advice — booking/info + handoff only.
+    4. Set SUGGESTED_QUESTIONS to 4-6 questions the demo can actually answer.
+    5. Test: each chip, one paraphrase, one off-topic/advice question (must fall back to handoff).
+  HONESTY: This is a scripted, FAQ-grounded demo concept — NOT a live AI model.
+  Never remove the "Demo concept" banner. Business name in plain text only;
+  no copied logos/photos/brand assets.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SKNCode London Clinic — Assistant demo concept</title>
+<meta name="description" content="Demo concept assistant for SKNCode London Clinic (Aesthetic clinic, London), answering from its public website. Not live.">
+<style>
+  :root{
+    --accent:#7c3a5c; --accent-dark:#5f2b46; --accent-soft:#f7eaf1;
+    --ink:#14201d; --muted:#5b6b66; --line:#dfe7e3;
+    --bg:#eef3f1; --card:#ffffff; --user:#7c3a5c; --bot:#f2f6f4;
+    --radius:18px; --shadow:0 18px 45px rgba(15,60,52,.16);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:linear-gradient(180deg,#e7f0ed 0%,var(--bg) 220px);
+    color:var(--ink); min-height:100dvh;
+    display:flex; align-items:stretch; justify-content:center;
+  }
+  .shell{width:100%; max-width:520px; display:flex; flex-direction:column; min-height:100dvh; background:var(--card)}
+  @media (min-width:640px){
+    body{align-items:center; padding:28px 16px}
+    .shell{min-height:min(820px,calc(100dvh - 56px)); border:1px solid var(--line);
+           border-radius:26px; box-shadow:var(--shadow); overflow:hidden}
+  }
+  /* Demo banner — never remove */
+  .demo-banner{
+    background:#fff7e0; color:#6b5310; border-bottom:1px solid #f0dfae;
+    font-size:12.5px; line-height:1.45; text-align:center; padding:9px 16px; font-weight:600;
+  }
+  .demo-banner span{font-weight:400}
+  header{
+    display:flex; align-items:center; gap:12px; padding:16px 18px 14px;
+    border-bottom:1px solid var(--line); background:var(--card);
+  }
+  .avatar{
+    width:44px;height:44px;border-radius:50%;flex:0 0 44px;
+    background:var(--accent); color:#fff; display:grid; place-items:center;
+    font-size:19px; font-weight:700; letter-spacing:.02em;
+  }
+  .head-text{min-width:0; flex:1}
+  .head-text h1{margin:0; font-size:17px; line-height:1.25; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .head-text p{margin:2px 0 0; font-size:13px; color:var(--muted); display:flex; align-items:center; gap:6px}
+  .dot{width:8px;height:8px;border-radius:50%;background:#22a06b;display:inline-block;flex:0 0 8px}
+  .handoff-btn{
+    flex:0 0 auto; border:1px solid var(--accent); color:var(--accent-dark); background:var(--accent-soft);
+    font:inherit; font-size:13px; font-weight:600; padding:8px 12px; border-radius:999px; cursor:pointer;
+  }
+  .handoff-btn:hover{background:#d7ece7}
+  .handoff-btn:focus-visible, .chip:focus-visible, .send:focus-visible, input:focus-visible{
+    outline:3px solid rgba(15,118,110,.35); outline-offset:2px;
+  }
+  main#chat{
+    flex:1; overflow-y:auto; padding:18px 16px 8px; display:flex; flex-direction:column; gap:10px;
+    scroll-behavior:smooth; -webkit-overflow-scrolling:touch;
+  }
+  .row{display:flex; max-width:88%}
+  .row.bot{align-self:flex-start}
+  .row.user{align-self:flex-end; flex-direction:row-reverse}
+  .bubble{
+    padding:11px 14px; border-radius:var(--radius); font-size:15px; line-height:1.5;
+    white-space:pre-wrap; overflow-wrap:anywhere;
+  }
+  .bot .bubble{background:var(--bot); border:1px solid var(--line); border-bottom-left-radius:6px}
+  .user .bubble{background:var(--user); color:#fff; border-bottom-right-radius:6px}
+  .bubble a{color:inherit; font-weight:600}
+  .typing{display:inline-flex; gap:5px; padding:14px 16px}
+  .typing i{width:7px;height:7px;border-radius:50%;background:#9db5ae;animation:blink 1.1s infinite}
+  .typing i:nth-child(2){animation-delay:.18s}.typing i:nth-child(3){animation-delay:.36s}
+  @keyframes blink{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-2px)}}
+  @media (prefers-reduced-motion:reduce){.typing i{animation:none} main#chat{scroll-behavior:auto}}
+  .chips{
+    display:flex; flex-wrap:wrap; gap:8px; padding:10px 16px 4px;
+  }
+  .chip{
+    font:inherit; font-size:13.5px; font-weight:550; cursor:pointer;
+    border:1px solid var(--line); background:#fff; color:var(--accent-dark);
+    padding:8px 13px; border-radius:999px;
+  }
+  .chip:hover{border-color:var(--accent); background:var(--accent-soft)}
+  form.composer{
+    display:flex; gap:9px; padding:12px 14px calc(12px + env(safe-area-inset-bottom));
+    border-top:1px solid var(--line); background:var(--card);
+  }
+  form.composer input{
+    flex:1; min-width:0; font:inherit; font-size:16px; /* 16px prevents iOS zoom */
+    padding:12px 15px; border:1px solid var(--line); border-radius:999px; background:#fbfcfc; color:var(--ink);
+  }
+  .send{
+    flex:0 0 auto; font:inherit; font-size:15px; font-weight:650; cursor:pointer;
+    border:0; border-radius:999px; padding:12px 19px; background:var(--accent); color:#fff;
+  }
+  .send:hover{background:var(--accent-dark)}
+  footer{
+    text-align:center; font-size:11.5px; color:var(--muted); line-height:1.5;
+    padding:0 18px calc(12px + env(safe-area-inset-bottom)); background:var(--card);
+  }
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="demo-banner" role="note">Demo concept — not live. Answers come from SKNCode London Clinic's public website. <span>Built for review; not connected to their systems.</span></div>
+
+  <header>
+    <div class="avatar" aria-hidden="true" id="avatarInitial">•</div>
+    <div class="head-text">
+      <h1 id="businessTitle">SKNCode London Clinic</h1>
+      <p><span class="dot" aria-hidden="true"></span>Aesthetic clinic · London · demo answers from the public website</p>
+    </div>
+    <a class="handoff-btn" id="handoffBtn" href="mailto:info@skncode.co.uk" style="text-decoration:none">Talk to a human</a>
+  </header>
+
+  <main id="chat" aria-live="polite" aria-label="Conversation"></main>
+
+  <nav class="chips" id="chips" aria-label="Suggested questions"></nav>
+
+  <form class="composer" id="composer" autocomplete="off">
+    <label class="sr-only" for="input">Ask a question</label>
+    <input id="input" type="text" placeholder="Ask about booking, consultations, hours…" maxlength="300">
+    <button class="send" type="submit">Send</button>
+  </form>
+
+  <footer>
+    Concept built by Vipul Tiwari from SKNCode London Clinic's public website.
+    The live version uses a real AI model grounded in your approved content, with lead capture and human handoff.
+  </footer>
+</div>
+
+<script>
+"use strict";
+/* ============================================================
+   CONFIG — replace per prospect. Public info only.
+   ============================================================ */
+var BUSINESS = {
+  name: "SKNCode London Clinic",
+  sector: "Aesthetic clinic",
+  city: "London",
+  handoffLabel: "Talk to a human",
+  handoffUrl: "mailto:info@skncode.co.uk",
+  handoffText: "Of course — please contact the SKNCode team directly: email info@skncode.co.uk, call +44 7519 281976 (WhatsApp too), or book via the Phorest booking page on skncode.co.uk. In the live version I'd pass this conversation to the team with your name and number so they can reply directly.",
+  greeting: "Hi! I'm the demo assistant for SKNCode London Clinic. I can answer booking and clinic questions from their public website — consultations, opening hours, memberships and how to book. For anything about whether a treatment is right for you, I'll point you to the clinic team. What would you like to know?"
+};
+
+/* FAQ dataset: { q: canonical question, keywords: [...], a: answer }
+   Replace ALL sample entries below with answers sourced from the
+   prospect's public website (note the source page in a comment).
+   Booking/info only — never medical or legal advice. */
+var FAQ_DATA = [
+  {
+    "q": "How do I book an appointment?",
+    "keywords": [
+      "book",
+      "booking",
+      "appointment",
+      "phorest",
+      "reserve",
+      "whatsapp",
+      "call you",
+      "phone"
+    ],
+    "a": "You can book online through the Phorest booking page on skncode.co.uk, call +44 7519 281976, message the clinic on WhatsApp, or email info@skncode.co.uk. If you're not sure which treatment is right for you, the website's treatment finder takes a minute and the team will call you back. (Source: skncode.co.uk/faq)"
+  },
+  {
+    "q": "Is the consultation free?",
+    "keywords": [
+      "consultation",
+      "complimentary",
+      "deposit",
+      "patch test",
+      "first visit"
+    ],
+    "a": "SKNCode offers a complimentary consultation with limited availability, and laser hair removal consultations are also complimentary. A consultation with one of their doctors is £50, redeemable against your treatment. When you book a consultation online, a card and a £30 deposit secure your appointment. Some treatments need a patch test first, which is free to book. (Source: skncode.co.uk/faq)"
+  },
+  {
+    "q": "What are your opening hours?",
+    "keywords": [
+      "opening",
+      "hours",
+      "open",
+      "close",
+      "closing",
+      "saturday",
+      "sunday",
+      "when are you"
+    ],
+    "a": "SKNCode London Clinic is open Monday to Saturday, 10am to 7pm. You can book online at any time through Phorest. (Source: skncode.co.uk/faq)"
+  },
+  {
+    "q": "Where is SKNCode London Clinic?",
+    "keywords": [
+      "where",
+      "located",
+      "location",
+      "address",
+      "directions",
+      "oxford circus",
+      "fitzrovia",
+      "station"
+    ],
+    "a": "SKNCode London Clinic is at 50 Great Portland Street, Fitzrovia, London W1W 7ND — a short walk north of Oxford Circus and close to Great Portland Street station. (Source: skncode.co.uk/faq)"
+  },
+  {
+    "q": "How many laser hair removal sessions will I need?",
+    "keywords": [
+      "laser",
+      "hair removal",
+      "sessions",
+      "soprano",
+      "how many sessions"
+    ],
+    "a": "According to the clinic's FAQ, most patients need six to eight sessions of Soprano Titanium laser hair removal, spaced several weeks apart, because hair grows in cycles. It gives long-lasting hair reduction rather than guaranteed permanent removal, so occasional maintenance sessions may be needed. The team can confirm what's suitable for you at a complimentary laser consultation. (Source: skncode.co.uk/faq)"
+  },
+  {
+    "q": "What do memberships include?",
+    "keywords": [
+      "membership",
+      "memberships",
+      "glow essentials",
+      "monthly",
+      "hydrafacial every month",
+      "member"
+    ],
+    "a": "Memberships start with Glow Essentials at £99 a month: one HydraFacial every month, 5% off all treatments and a skin health check every three months. Radiance Plus, Luxe Glow and Elite Radiance add bigger savings, credit and priority booking — see the memberships page on skncode.co.uk for current details. (Source: skncode.co.uk/faq)"
+  },
+  {
+    "q": "Can I buy a treatment online?",
+    "keywords": [
+      "buy online",
+      "online shop",
+      "shop",
+      "courses",
+      "packages",
+      "checkout",
+      "gift"
+    ],
+    "a": "Yes — more than 200 treatments, courses and packages are available in SKNCode's online shop, from laser hair removal courses to HydraFacials and treatment packages. You pay securely by card at checkout, then choose your appointment time on Phorest. (Source: skncode.co.uk/faq)"
+  },
+  {
+    "q": "Where can I see your prices?",
+    "keywords": [
+      "prices",
+      "price list",
+      "how much",
+      "cost",
+      "fees",
+      "pricing"
+    ],
+    "a": "Every treatment price is on the prices page at skncode.co.uk, grouped by treatment with a booking link for each service. Your clinician confirms the final plan and price at consultation, so I won't quote a figure here that might not match your plan. (Source: skncode.co.uk/faq)"
+  },
+  {
+    "q": "Who carries out the treatments?",
+    "keywords": [
+      "who carries",
+      "doctor led",
+      "doctors",
+      "practitioners",
+      "medical director",
+      "gulyas",
+      "team",
+      "qualified"
+    ],
+    "a": "SKNCode is a doctor-led clinic under Medical Director Dr Mihaela Gulyas. The team includes GMC-registered doctors, a consultant plastic surgeon, aesthetic nurse practitioners and advanced practitioners. Your consultation confirms who will treat you and why. (Source: skncode.co.uk/faq)"
+  },
+  {
+    "q": "Do you offer treatments for men?",
+    "keywords": [
+      "men",
+      "mens",
+      "male",
+      "for men"
+    ],
+    "a": "Yes — the Men's Corner covers face, body and hair treatments, and laser hair removal has a dedicated men's menu. You can buy men's treatments online or book a consultation first via skncode.co.uk. (Source: skncode.co.uk/faq)"
+  }
+];
+
+var SUGGESTED_QUESTIONS = [
+  "How do I book an appointment?",
+  "Is the consultation free?",
+  "What are your opening hours?",
+  "What do memberships include?",
+  "How many laser hair removal sessions will I need?"
+];
+
+var FALLBACK_TEXT = "I don't have that in the public information I was built from, so I won't guess — and I can't give medical advice. Please contact the SKNCode team at info@skncode.co.uk or +44 7519 281976 (WhatsApp too), or tap \"Talk to a human\" above. In the live version I'd take your name and number and pass this to the team.";
+
+/* Topics that must always hand off (no medical/legal advice in demos). */
+var HANDOFF_ONLY_PATTERNS = [
+  /\b(diagnos\w*|symptom\w*|pain|hurts?|bleeding|infection|medication|prescription|treatment for me|should i take)\b/i,
+  /\b(legal advice|my case|sue|lawsuit|court deadline|liable|compensation claim)\b/i,
+  /\b(diagnostico|sintomas|dolor|medicacion|asesoramiento legal|mi caso|demanda)\b/i
+];
+
+/* ============================================================
+   MATCHING LOGIC (pure functions — unit-testable in Node)
+   ============================================================ */
+function normalizeText(s) {
+  return String(s || "")
+    .toLowerCase()
+    .normalize("NFD").replace(/[\u0300-\u036f]/g, "")  // strip accents (ES-friendly)
+    .replace(/[^a-z0-9\s]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function scoreEntry(queryNorm, entry) {
+  var score = 0;
+  var words = queryNorm.split(" ");
+  (entry.keywords || []).forEach(function (kw) {
+    var k = normalizeText(kw);
+    if (!k) return;
+    if (k.indexOf(" ") !== -1) {            // phrase keyword
+      if (queryNorm.indexOf(k) !== -1) score += 3;
+    } else if (words.indexOf(k) !== -1) {   // exact word
+      score += 2;
+    } else if (k.length >= 4 && queryNorm.indexOf(k) !== -1) { // stem-ish substring
+      score += 1;
+    }
+  });
+  // Small bonus when the query closely matches the canonical question.
+  var qWords = normalizeText(entry.q).split(" ").filter(function (w) { return w.length > 3; });
+  qWords.forEach(function (w) { if (words.indexOf(w) !== -1) score += 0.5; });
+  return score;
+}
+
+/* Returns { entry, score } for the best match, or null (→ fallback/handoff).
+   Threshold: at least one real keyword hit (score >= 2). */
+function findBestAnswer(query, faqData) {
+  var q = normalizeText(query);
+  if (!q) return null;
+  for (var i = 0; i < HANDOFF_ONLY_PATTERNS.length; i++) {
+    if (HANDOFF_ONLY_PATTERNS[i].test(query)) return null; // advice-seeking → handoff
+  }
+  var best = null, bestScore = 0;
+  (faqData || FAQ_DATA).forEach(function (entry) {
+    var s = scoreEntry(q, entry);
+    if (s > bestScore) { bestScore = s; best = entry; }
+  });
+  return bestScore >= 2 ? { entry: best, score: bestScore } : null;
+}
+
+function answerFor(query) {
+  var hit = findBestAnswer(query, FAQ_DATA);
+  return hit ? hit.entry.a : FALLBACK_TEXT;
+}
+
+/* ============================================================
+   UI (browser only — guarded so Node can load the logic above)
+   ============================================================ */
+if (typeof document !== "undefined") {
+  (function () {
+    var chat = document.getElementById("chat");
+    var chipsEl = document.getElementById("chips");
+    var form = document.getElementById("composer");
+    var input = document.getElementById("input");
+
+    var initial = (BUSINESS.name || "?").replace(/^\{\{.*\}\}$/, "A").trim().charAt(0).toUpperCase() || "A";
+    document.getElementById("avatarInitial").textContent = initial;
+
+    function scrollDown() { chat.scrollTop = chat.scrollHeight; }
+
+    function addBubble(text, who) {
+      var row = document.createElement("div");
+      row.className = "row " + who;
+      var bubble = document.createElement("div");
+      bubble.className = "bubble";
+      bubble.textContent = text; // textContent only — never inject HTML from data/input
+      row.appendChild(bubble);
+      chat.appendChild(row);
+      scrollDown();
+      return row;
+    }
+
+    function botReply(text) {
+      var typing = addBubble("", "bot");
+      typing.firstChild.className = "bubble typing";
+      typing.firstChild.innerHTML = "<i></i><i></i><i></i>";
+      setTimeout(function () {
+        typing.remove();
+        addBubble(text, "bot");
+      }, 550);
+    }
+
+    function ask(text) {
+      var q = String(text || "").trim();
+      if (!q) return;
+      addBubble(q, "user");
+      botReply(answerFor(q));
+    }
+
+    SUGGESTED_QUESTIONS.forEach(function (q) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "chip";
+      b.textContent = q;
+      b.addEventListener("click", function () { ask(q); });
+      chipsEl.appendChild(b);
+    });
+
+    document.getElementById("handoffBtn").addEventListener("click", function () {
+      addBubble(BUSINESS.handoffLabel, "user");
+      botReply(BUSINESS.handoffText);
+    });
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      ask(input.value);
+      input.value = "";
+      input.focus();
+    });
+
+    addBubble(BUSINESS.greeting, "bot");
+  })();
+}
+
+/* Node export for testing the matching logic (inert in browsers). */
+if (typeof module !== "undefined" && module.exports) {
+  module.exports = {
+    BUSINESS: BUSINESS, FAQ_DATA: FAQ_DATA, SUGGESTED_QUESTIONS: SUGGESTED_QUESTIONS,
+    FALLBACK_TEXT: FALLBACK_TEXT, normalizeText: normalizeText,
+    scoreEntry: scoreEntry, findBestAnswer: findBestAnswer, answerFor: answerFor
+  };
+}
+</script>
+</body>
+</html>
