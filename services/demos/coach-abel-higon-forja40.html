@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Abel Higón · FORJA 40 — demo funnel concept</title>
+<style>:root{--bg:#faf6f0;--ink:#1c1917;--acc:#c2410c;--deep:#292524}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+.banner{background:var(--ink);color:var(--bg);text-align:center;padding:10px 16px;font-size:12.5px;letter-spacing:.05em;font-weight:600}
+nav{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:14px 22px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid #00000014}
+nav .brand{font-family:Georgia,'Times New Roman',serif;font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:14px}
+nav a.book{background:var(--acc);color:#fff;text-decoration:none;padding:10px 22px;border-radius:999px;font-weight:700;font-size:15px;box-shadow:0 8px 20px #0003}
+.wrap{max-width:1020px;margin:0 auto;padding:0 20px 90px}
+.hero{position:relative;overflow:hidden;border-radius:28px;margin:26px 0;padding:64px 34px 54px;color:#fff;background:linear-gradient(135deg,var(--deep),var(--acc) 130%)}
+.hero::after{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:#ffffff1f;right:-140px;top:-160px}
+.hero .tag{text-transform:uppercase;letter-spacing:.2em;font-size:12.5px;font-weight:700;opacity:.9}
+.hero h1{font-family:Georgia,serif;font-size:clamp(36px,6.4vw,62px);line-height:1.06;margin:14px 0;max-width:640px;position:relative;z-index:1}
+.hero p{font-size:19px;max-width:600px;opacity:.95;position:relative;z-index:1}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px;position:relative;z-index:1}
+.hero .ctas a{text-decoration:none;padding:15px 30px;border-radius:999px;font-weight:700;font-size:16px}
+.cta-main{background:#fff;color:var(--deep)}
+.cta-ghost{border:2px solid #ffffffaa;color:#fff}
+.trust{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px;position:relative;z-index:1}
+.trust span{background:#ffffff22;border:1px solid #ffffff44;padding:8px 16px;border-radius:999px;font-size:14px;font-weight:600}
+.card{background:#fff;border:1px solid #00000010;border-radius:24px;padding:34px;margin:26px 0;box-shadow:0 18px 44px #00000014}
+.card h2,section>h2{font-family:Georgia,serif;font-size:clamp(26px,4vw,36px);margin:0 0 10px;line-height:1.15}
+.lead-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center}
+@media(max-width:720px){.lead-grid{grid-template-columns:1fr}.hero{padding:46px 24px 40px}}
+label{display:block;font-size:13px;font-weight:700;margin:16px 0 6px;letter-spacing:.03em}
+input{width:100%;padding:15px;border:1.5px solid #00000026;border-radius:14px;font-size:16px;background:var(--bg)}
+button.cta{margin-top:20px;background:var(--acc);color:#fff;border:0;border-radius:999px;padding:16px 30px;font-size:16.5px;font-weight:700;cursor:pointer;width:100%;box-shadow:0 10px 24px #0003;transition:transform .15s}
+button.cta:hover{transform:translateY(-2px)}
+.msg{color:var(--acc);font-weight:700;min-height:24px;margin-top:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:16px;margin:20px 0}
+.grid article{background:#fff;border-radius:20px;padding:26px;border-top:5px solid var(--acc);box-shadow:0 12px 30px #00000010}
+.grid h3{margin:0 0 8px;font-size:18px}
+.grid p{margin:0;opacity:.85}
+.prices{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:20px 0}
+.price{background:linear-gradient(160deg,var(--deep),var(--acc) 150%);color:#fff;border-radius:22px;padding:28px}
+.price .amt{font-family:Georgia,serif;font-size:40px;font-weight:700}
+.price .what{opacity:.92}
+.slot{margin:6px 6px 0 0;padding:13px 20px;border-radius:999px;border:2px solid var(--acc);background:#fff;color:var(--ink);cursor:pointer;font-size:15.5px;font-weight:600;min-height:48px}
+.slot[aria-pressed="true"]{background:var(--acc);color:#fff}
+details{background:#fff;border-radius:16px;padding:18px 22px;margin:12px 0;box-shadow:0 8px 22px #0000000d}
+summary{cursor:pointer;font-weight:700;font-size:16.5px}
+footer{padding:34px 0 20px;font-size:13.5px;opacity:.75;text-align:center}
+.stickybar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:none;gap:10px;padding:12px 16px;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(12px);border-top:1px solid #00000018}
+.stickybar a{flex:1;text-align:center;text-decoration:none;padding:15px;border-radius:999px;font-weight:700;font-size:16px}
+.stickybar .b1{background:var(--acc);color:#fff}.stickybar .b2{border:2px solid var(--acc);color:var(--deep)}
+@media(max-width:720px){.stickybar{display:flex}}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}
+.reveal.in{opacity:1;transform:none}
+</style></head><body>
+<div class="banner">CONCEPTO DEMO — no es una página real. Creada desde la web pública de Abel Higón para mostrar un posible embudo de diagnóstico + reserva.</div>
+<nav><span class="brand">Abel Higón · FORJA 40</span><a class="book" href="#book">Reservar valoración</a></nav>
+<div class="wrap">
+<section class="hero reveal"><div class="tag">Programa de 12 semanas · Hombres de 38 a 55 años</div><h1>Recupera el físico que la agenda te quitó</h1><p>Entrenamiento, nutrición y hábitos diseñados alrededor de tu semana real — para empresarios, directivos y profesionales con trabajo exigente e hijos.</p>
+<div class="ctas"><a class="cta-main" href="#lead">Diagnóstico gratuito</a><a class="cta-ghost" href="#book">Reservar valoración</a></div>
+<div class="trust"><span>12 semanas</span><span>Revisión semanal</span><span>WhatsApp diario</span><span>Valoración gratuita de 20 min</span></div></section>
+<section class="card reveal" id="lead"><div class="lead-grid"><div><h2>Diagnóstico gratuito en 2 minutos</h2><p>Calcula tu punto de partida: objetivo y datos básicos, y recibes tu IMC y calorías diarias orientativas — el primer paso antes de tu plan.</p></div>
+<form id="leadForm" data-done="Demo: gracias, {name}. En la versión real esto enviaría el recurso y te llevaría a reservar."><label for="name">Nombre</label><input id="name" required autocomplete="given-name">
+<label for="email">Email</label><input id="email" type="email" required autocomplete="email">
+<button class="cta" type="submit">Quiero mi diagnóstico</button><p class="msg" id="leadMsg" role="status"></p></form></div></section>
+<section class="reveal"><h2>Qué incluye</h2><div class="grid"><article><h3>Entrenamiento según tu agenda</h3><p>3–4 sesiones de 45–60 minutos, en casa o en el gimnasio.</p></article><article><h3>Nutrición para comer fuera</h3><p>Guía para comidas de trabajo, cenas con clientes y viajes.</p></article><article><h3>Revisión semanal</h3><p>El plan se ajusta cada 7 días según tu semana real.</p></article><article><h3>WhatsApp diario</h3><p>Contacto diario para dudas y ajustes, sin esperar a la revisión.</p></article></div><div class="prices"><div class="price"><div class="amt">12 semanas</div><div class="what">FORJA 40 — entrenamiento, nutrición y hábitos</div></div><div class="price"><div class="amt">Premium</div><div class="what">FORJA 40 Premium — seguimiento más cercano</div></div><div class="price"><div class="amt">En la valoración</div><div class="what">Precio explicado en la llamada gratuita, como indica su web</div></div></div><p>Precio no publicado: se explica en la valoración gratuita, como indica su web.</p></section>
+<section class="card reveal" id="book" data-done="Demo: hueco seleccionado — {slot}. En la versión real quedaría reservado en tu calendario."><h2>Reserva tu valoración gratuita</h2><p>Llamada de 20 minutos: vemos tu situación, tu agenda y tu objetivo. Si no encajas en el programa, te lo digo. Calendario demo — horarios ilustrativos.</p>
+<div id="slots"><button type="button" class="slot" data-slot="Lun 09:30">Lun 09:30</button><button type="button" class="slot" data-slot="Mar 13:00">Mar 13:00</button><button type="button" class="slot" data-slot="Mié 18:30">Mié 18:30</button><button type="button" class="slot" data-slot="Jue 09:30">Jue 09:30</button><button type="button" class="slot" data-slot="Vie 13:00">Vie 13:00</button></div><p class="msg" id="bookMsg" role="status"></p></section>
+<section class="reveal"><h2>FAQ</h2><details><summary>¿Cuánto cuesta FORJA 40?</summary><p>El precio se explica en la valoración gratuita, sin compromiso.</p></details><details><summary>¿Y si viajo mucho?</summary><p>El plan se construye sobre tu calendario real: reuniones, viajes y familia van primero.</p></details><details><summary>¿Necesito gimnasio?</summary><p>No necesariamente: las sesiones se adaptan a tu material y tu tiempo.</p></details></section>
+<footer>Concepto demo. Sin afiliación ni respaldo de Abel Higón. No se afirman testimonios ni resultados.</footer></div>
+<div class="stickybar"><a class="b1" href="#lead">Diagnóstico gratuito</a><a class="b2" href="#book">Reservar valoración</a></div>
+<script>
+var f=document.getElementById('leadForm');
+f.addEventListener('submit',function(e){e.preventDefault();
+var n=document.getElementById('name').value.trim();
+document.getElementById('leadMsg').textContent=f.dataset.done.replace('{name}',n);});
+document.querySelectorAll('.slot').forEach(function(b){b.setAttribute('aria-pressed','false');
+b.addEventListener('click',function(){
+document.querySelectorAll('.slot').forEach(function(x){x.setAttribute('aria-pressed','false');});
+b.setAttribute('aria-pressed','true');
+document.getElementById('bookMsg').textContent=document.getElementById('book').dataset.done.replace('{slot}',b.dataset.slot);});});
+var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+</script></body></html>
