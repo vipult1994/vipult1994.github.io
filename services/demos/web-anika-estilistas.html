@@ -1,24 +1,78 @@
-<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Anika Estilistas — Vista previa</title>
-<style>*{box-sizing:border-box;margin:0;font-family:Georgia,'Times New Roman',serif}body{background:#f2efe9;color:#222}
-.banner{background:#111;color:#fff;text-align:center;padding:10px 16px;font-family:Arial,sans-serif;font-size:13px;letter-spacing:.04em}
-.hero{background:linear-gradient(150deg,#22303c,#000000cc),radial-gradient(circle at 85% 15%,#c9a86a55,transparent 55%);color:#fff;padding:64px 24px 56px;text-align:center}
-.kicker{font-family:Arial,sans-serif;letter-spacing:.28em;text-transform:uppercase;font-size:12px;color:#c9a86a}
-h1{font-size:clamp(38px,9vw,64px);line-height:1.05;margin:16px auto;max-width:800px}
-.tag{font-size:20px;font-style:italic;opacity:.92}.area{font-family:Arial,sans-serif;margin-top:14px;opacity:.85}
-.rating{margin-top:18px;font-family:Arial,sans-serif}.stars{color:#c9a86a;letter-spacing:3px}
-.cta{display:inline-block;margin:28px 6px 0;background:#c9a86a;color:#161616;font-family:Arial,sans-serif;font-weight:700;padding:15px 30px;border-radius:999px;text-decoration:none}
-.cta.ghost{background:transparent;color:#fff;border:1.5px solid #ffffff88}
-section{max-width:900px;margin:auto;padding:48px 24px}h2{font-size:30px;margin-bottom:22px;color:#22303c}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
-.card{background:#fff;border-radius:16px;padding:26px 20px;box-shadow:0 8px 24px #00000012;border-top:4px solid #c9a86a}
-.card h3{font-size:19px}.find{background:#22303c;color:#fff;border-radius:20px;padding:32px}
-.find h2{color:#fff}.find p{font-family:Arial,sans-serif;line-height:1.7;opacity:.92}
-footer{text-align:center;padding:28px;font-family:Arial,sans-serif;font-size:13px;color:#666}</style></head><body>
-<div class="banner">VISTA PREVIA · Concepto creado para Anika Estilistas — aún no está en vivo</div>
-<header class="hero"><div class="kicker">Peluquería</div><h1>Anika Estilistas</h1>
-<div class="tag">Tu estilo, en buenas manos</div><div class="area">📍 Chamberí, Madrid</div><div class="rating"><span class="stars">★★★★★</span> 5.0 · 23 reseñas</div>
-<a class="cta" href="https://wa.me/34915433195">Reservar por WhatsApp</a><a class="cta ghost" href="tel:+34915433195">Llamar</a></header>
-<section><h2>Servicios</h2><div class="grid"><div class="card"><h3>Corte</h3></div><div class="card"><h3>Color</h3></div><div class="card"><h3>Peinados</h3></div><div class="card"><h3>Tratamientos</h3></div></div></section>
-<section><div class="find"><h2>Dónde estamos</h2><p><strong>Dirección:</strong> C. de Joaquín María López, 29, Madrid<br><strong>Llamar:</strong> +34915433195</p>
-<a class="cta" href="https://wa.me/34915433195">Reservar por WhatsApp</a></div></section>
-<footer>Concepto creado para Anika Estilistas — aún no está en vivo</footer></body></html>
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Anika Estilistas — Chamberí, Madrid</title>
+<meta name="description" content="Tu estilo, en buenas manos · Chamberí, Madrid · ★5.0 (23 reseñas)">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+img,svg{max-width:100%}.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.banner{position:sticky;top:0;z-index:60;text-align:center;font-size:.78rem;letter-spacing:.04em;padding:8px 14px;font-weight:600}
+header.nav{position:sticky;top:33px;z-index:50;backdrop-filter:blur(14px)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;max-width:1080px;margin:0 auto}
+.logo{font-weight:800;letter-spacing:.02em}.nav a{text-decoration:none}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:15px 26px;border-radius:999px;font-weight:700;text-decoration:none;font-size:1rem;transition:transform .2s,box-shadow .2s;border:0;cursor:pointer;min-height:52px}
+.btn:hover{transform:translateY(-2px)}
+.hero{padding:72px 0 56px;position:relative;overflow:hidden}
+.eyebrow{text-transform:uppercase;letter-spacing:.22em;font-size:.75rem;font-weight:700}
+h1{font-size:clamp(2.4rem,7vw,4.4rem);line-height:1.04;margin:14px 0}
+.lede{font-size:clamp(1.05rem,2.6vw,1.3rem);max-width:34em;opacity:.92}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.trust{display:flex;gap:18px;flex-wrap:wrap;margin-top:30px;font-weight:600}
+.trust span{display:inline-flex;gap:7px;align-items:center}
+section{padding:56px 0}h2{font-size:clamp(1.7rem,4.5vw,2.5rem);margin-bottom:8px;line-height:1.15}
+.sub{opacity:.85;max-width:38em;margin-bottom:28px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.card{border-radius:20px;padding:24px;transition:transform .25s}
+.card:hover{transform:translateY(-4px)}
+.card h3{margin-bottom:6px;font-size:1.15rem}.price{font-weight:800;font-size:1.05rem;margin-top:12px}
+.card a.book{font-weight:700;text-decoration:none;display:inline-block;margin-top:10px}
+.gallery{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.tile{aspect-ratio:4/5;border-radius:18px;display:flex;align-items:flex-end;padding:16px;font-weight:700;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.45)}
+.review{font-size:1.02rem}.stars{letter-spacing:2px}
+details{border-radius:16px;padding:18px 20px;margin-bottom:12px}summary{font-weight:700;cursor:pointer}
+.visit{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+footer{padding:44px 0 110px;text-align:center;opacity:.9}
+.sticky-cta{position:fixed;left:12px;right:12px;bottom:12px;z-index:70;display:flex;gap:10px}
+.sticky-cta a{flex:1;justify-content:center;box-shadow:0 12px 32px rgba(0,0,0,.35)}
+.reveal{animation:rise .8s ease both}@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@media(min-width:760px){.sticky-cta{left:auto;right:22px;bottom:22px}.sticky-cta a{flex:none;padding-left:34px;padding-right:34px}}
+
+body{background:#0c0a09;color:#f5efe6}.banner{background:#c9a24b;color:#191204}
+header.nav{background:rgba(12,10,9,.82);border-bottom:1px solid rgba(201,162,75,.35)}
+.hero{background:radial-gradient(900px 480px at 85% -10%,rgba(201,162,75,.34),transparent 60%),radial-gradient(700px 420px at -10% 110%,rgba(120,53,15,.5),transparent 60%),#0c0a09}
+h1,h2{font-family:Georgia,'Times New Roman',serif}.eyebrow{color:#c9a24b}
+.btn-primary{background:linear-gradient(135deg,#e7c877,#c9a24b);color:#191204}
+.btn-ghost{background:rgba(255,255,255,.06);color:#f5efe6;border:1px solid rgba(245,239,230,.35)}
+.card,details{background:#171310;border:1px solid rgba(201,162,75,.22)}.price{color:#e7c877}.book{color:#e7c877}.stars{color:#e7c877}
+</style></head><body>
+
+<div class="banner">Vista previa · Concepto creado para Anika Estilistas — aún no está en vivo</div>
+<header class="nav"><div class="nav-in"><span class="logo">Anika Estilistas</span><a class="btn btn-primary" style="padding:11px 20px;min-height:44px" href="https://wa.me/34915433195?text=Hola%20Anika%20Estilistas%2C%20quiero%20reservar.">Reservar</a></div></header>
+<section class="hero"><div class="wrap reveal">
+<p class="eyebrow">Peluquería · Chamberí, Madrid</p>
+<h1>Tu estilo, en buenas manos</h1>
+<p class="lede">Corte, color y tratamientos en Chamberí, con 5.0 de media en Google. Reserva tu cita por WhatsApp en un toque.</p>
+<div class="cta-row"><a class="btn btn-primary" href="https://wa.me/34915433195?text=Hola%20Anika%20Estilistas%2C%20quiero%20reservar.">💬 Reservar por WhatsApp</a><a class="btn btn-ghost" href="tel:+34915433195">📞 Llamar</a><a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&query=Anika%20Estilistas%20C.%20de%20Joaqu%C3%ADn%20Mar%C3%ADa%20L%C3%B3pez%2C%2029%2C%20Madrid">📍 Cómo llegar</a></div>
+<div class="trust"><span>★★★★★ 5.0 · 23 reseñas en Google</span><span>📍 Chamberí, Madrid</span><span>🕐 Reserva por WhatsApp</span></div>
+</div></section>
+<section id="servicios"><div class="wrap"><h2>Servicios y precios</h2><p class="sub">Precios claros, sin sorpresas. Reserva en un toque por WhatsApp.</p><div class="grid"><article class="card reveal"><h3>Corte</h3><p>Corte a medida según tu pelo y tu estilo.</p><p class="price">Precio al reservar</p><a class="book" href="https://wa.me/34915433195?text=Hola%20Anika%20Estilistas%2C%20quiero%20reservar.">Reservar →</a></article>
+<article class="card reveal"><h3>Color</h3><p>Coloración y mechas con diagnóstico previo.</p><p class="price">Precio al reservar</p><a class="book" href="https://wa.me/34915433195?text=Hola%20Anika%20Estilistas%2C%20quiero%20reservar.">Reservar →</a></article>
+<article class="card reveal"><h3>Peinados</h3><p>Peinado para el día a día o para tu evento.</p><p class="price">Precio al reservar</p><a class="book" href="https://wa.me/34915433195?text=Hola%20Anika%20Estilistas%2C%20quiero%20reservar.">Reservar →</a></article>
+<article class="card reveal"><h3>Tratamientos</h3><p>Cuidado y recuperación del cabello.</p><p class="price">Precio al reservar</p><a class="book" href="https://wa.me/34915433195?text=Hola%20Anika%20Estilistas%2C%20quiero%20reservar.">Reservar →</a></article></div></div></section>
+<section id="galeria"><div class="wrap"><h2>El ambiente</h2><p class="sub">Sustituir por fotos reales del negocio al publicar.</p><div class="gallery"><div class="tile" style="background:linear-gradient(160deg,#44403c,#1c1917)">El salón</div>
+<div class="tile" style="background:linear-gradient(160deg,#a16207,#451a03)">Detalle</div>
+<div class="tile" style="background:linear-gradient(160deg,#57534e,#292524)">Estilo</div>
+<div class="tile" style="background:linear-gradient(160deg,#854d0e,#422006)">Acabado</div></div></div></section>
+<section id="resenas"><div class="wrap"><h2>Lo que dicen los clientes</h2><p class="sub">★★★★★ 5.0 de media en 23 reseñas de Google.</p><div class="grid"><article class="card review"><p class="stars">★★★★★</p><p><strong>5.0 de media</strong> en 23 reseñas reales de Google. Léelas y reserva con confianza.</p></article></div></div></section>
+<section id="faq"><div class="wrap"><h2>Preguntas frecuentes</h2><details><summary>¿Necesito cita previa?</summary><p>Recomendamos reservar por WhatsApp para asegurar tu hora; si hay hueco, te atendemos al momento.</p></details>
+<details><summary>¿Cómo reservo?</summary><p>Un toque en el botón de WhatsApp, dinos servicio y hora que prefieres, y te confirmamos.</p></details>
+<details><summary>¿Dónde estáis?</summary><p>C. de Joaquín María López, 29, Madrid — toca “Cómo llegar” y te guiamos.</p></details></div></section>
+<section id="visita"><div class="wrap"><h2>Visítanos</h2><div class="visit">
+<article class="card"><h3>📍 Dirección</h3><p>C. de Joaquín María López, 29, Madrid</p><a class="book" href="https://www.google.com/maps/search/?api=1&query=Anika%20Estilistas%20C.%20de%20Joaqu%C3%ADn%20Mar%C3%ADa%20L%C3%B3pez%2C%2029%2C%20Madrid">Abrir en Google Maps →</a></article>
+<article class="card"><h3>🕐 Horario</h3><p>Confirma el horario de hoy por WhatsApp o teléfono.</p></article>
+<article class="card"><h3>📞 Contacto</h3><p>+34915433195</p><a class="book" href="https://wa.me/34915433195?text=Hola%20Anika%20Estilistas%2C%20quiero%20reservar.">Escribir por WhatsApp →</a></article>
+</div></div></section>
+<footer><div class="wrap"><p><strong>Anika Estilistas</strong> · Chamberí, Madrid</p><p>Concepto de demostración creado a partir de información pública — aún no es la web oficial.</p></div></footer>
+<div class="sticky-cta"><a class="btn btn-primary" href="https://wa.me/34915433195?text=Hola%20Anika%20Estilistas%2C%20quiero%20reservar.">💬 Reservar</a><a class="btn btn-ghost" href="tel:+34915433195">📞 Llamar</a></div>
+
+</body></html>
