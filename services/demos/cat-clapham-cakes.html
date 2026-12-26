@@ -1,12 +1,54 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Clapham Cakes — Demo catalogue</title>
-<style>body{font-family:system-ui,sans-serif;margin:0;background:#faf7f2;color:#222}header{padding:20px;text-align:center}.banner{background:#fff3cd;padding:10px;text-align:center;font-size:14px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;padding:16px;max-width:900px;margin:auto}.card{background:#fff;border-radius:14px;padding:16px;box-shadow:0 1px 4px rgba(0,0,0,.08)}.price{font-weight:700;color:#128c4a}button{background:#25d366;border:0;border-radius:20px;padding:8px 16px;font-weight:600;cursor:pointer}#bar{position:sticky;bottom:0;background:#fff;padding:14px;text-align:center;box-shadow:0 -2px 8px rgba(0,0,0,.1)}#orderBtn{background:#128c4a;color:#fff;padding:12px 28px;font-size:16px}</style></head>
-<body><div class="banner">Demo concept — not live. Prices from their public website.</div><header><h1>Clapham Cakes</h1><p>bakery/cake maker · London · @clapham_cakes</p></header>
-<div class="grid"><div class="card"><h3>Cupcakes</h3><p class="price">from £3.85 each</p><button onclick="addItem(0)">Add</button></div><div class="card"><h3>Mini Cupcakes</h3><p class="price">from £2.00 each</p><button onclick="addItem(1)">Add</button></div><div class="card"><h3>Cakes</h3><p class="price">from £70.00</p><button onclick="addItem(2)">Add</button></div><div class="card"><h3>Heart Cakes</h3><p class="price">from £70.00</p><button onclick="addItem(3)">Add</button></div><div class="card"><h3>Number/Letter Cakes Fruity Large</h3><p class="price">from £105.00 each</p><button onclick="addItem(4)">Add</button></div><div class="card"><h3>Ultimate Treat Box</h3><p class="price">£70.00</p><button onclick="addItem(5)">Add</button></div><div class="card"><h3>Postal Brownie Boxes 6 Squares</h3><p class="price">£20.00</p><button onclick="addItem(6)">Add</button></div><div class="card"><h3>Postal Cake &amp; Brownie Box</h3><p class="price">£24.00</p><button onclick="addItem(7)">Add</button></div></div>
-<div id="bar"><span id="cart"></span> <button id="orderBtn" onclick="order()">Order on WhatsApp</button></div>
-<script>
-const PRODUCTS=[{"name": "Cupcakes", "price": "from £3.85 each"}, {"name": "Mini Cupcakes", "price": "from £2.00 each"}, {"name": "Cakes", "price": "from £70.00"}, {"name": "Heart Cakes", "price": "from £70.00"}, {"name": "Number/Letter Cakes Fruity Large", "price": "from £105.00 each"}, {"name": "Ultimate Treat Box", "price": "£70.00"}, {"name": "Postal Brownie Boxes 6 Squares", "price": "£20.00"}, {"name": "Postal Cake & Brownie Box", "price": "£24.00"}];const WA="44000000000";const HELLO="Hello Clapham Cakes, I'd like to order:";let cart={};
-function addItem(i){cart[i]=(cart[i]||0)+1;render();}
-function render(){const n=Object.values(cart).reduce((a,b)=>a+b,0);document.getElementById('cart').textContent=n? n+' × ':' ';}
-function order(){let lines=[HELLO];let any=false;for(const i in cart){any=true;lines.push(cart[i]+' × '+PRODUCTS[i].name+' ('+PRODUCTS[i].price+')');}if(!any)lines.push('...');window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(lines.join('\n')),'_blank');}
-</script></body></html>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clapham Cakes — Demo catalogue</title><style>*{box-sizing:border-box}body{margin:0;font-family:-apple-system,'Segoe UI',Roboto,sans-serif;background:#faf6fc;color:#26221f}
+.banner{background:#26221f;color:#f5e9c9;text-align:center;padding:10px 14px;font-size:13px;letter-spacing:.02em}
+header{background:linear-gradient(150deg,#5b3a6e,#c9a8dd);color:#fff;padding:52px 22px 44px;text-align:center}
+.eyebrow{text-transform:uppercase;letter-spacing:.18em;font-size:12px;opacity:.9}
+h1{font-family:Georgia,'Times New Roman',serif;font-size:clamp(32px,7vw,52px);margin:10px 0 6px;font-weight:600}
+.tag{font-family:Georgia,serif;font-style:italic;font-size:clamp(17px,3.5vw,22px);opacity:.96;margin:0 auto;max-width:560px}
+.intro{max-width:560px;margin:14px auto 0;font-size:16px;line-height:1.55;opacity:.95}
+.meta{margin-top:16px;font-size:14px;opacity:.9}
+main{max-width:980px;margin:0 auto;padding:26px 16px 120px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.card{background:#fff;border-radius:18px;padding:20px;box-shadow:0 6px 24px rgba(0,0,0,.07);display:flex;flex-direction:column;gap:8px;transition:transform .15s}
+.card:hover{transform:translateY(-3px)}
+.tile{height:74px;border-radius:12px;background:linear-gradient(135deg,#c9a8dd,#5b3a6e);display:flex;align-items:center;justify-content:center;color:#fff;font-family:Georgia,serif;font-size:30px}
+.card h3{margin:4px 0 0;font-size:17px;line-height:1.35}
+.price{font-weight:800;color:#5b3a6e;font-size:17px;margin:0}
+.row{margin-top:auto;display:flex;align-items:center;gap:10px}
+button{font:inherit;cursor:pointer;border:0}
+.add{background:#25d366;color:#07351a;font-weight:700;border-radius:999px;padding:11px 20px;min-height:44px}
+.qty{display:none;align-items:center;gap:12px;font-weight:800;font-size:17px}
+.qty button{width:44px;height:44px;border-radius:50%;background:#faf6fc;border:1px solid #ddd;font-size:20px}
+.note{width:100%;margin:22px 0 0;padding:15px;border:1px solid #ddd;border-radius:14px;font:inherit;font-size:16px;background:#fff}
+.how{margin-top:38px}.how h2{font-family:Georgia,serif;font-size:26px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.step{background:#fff;border-radius:16px;padding:18px;box-shadow:0 4px 18px rgba(0,0,0,.06)}
+.step b{color:#5b3a6e}.step p{margin:6px 0 0;line-height:1.5;color:#555}
+footer{text-align:center;color:#777;font-size:13px;padding:0 20px 130px;line-height:1.6}
+#bar{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);padding:14px 16px calc(14px + env(safe-area-inset-bottom));display:flex;gap:14px;align-items:center;justify-content:center;box-shadow:0 -6px 24px rgba(0,0,0,.12)}
+#count{font-weight:700}
+#orderBtn{background:#128c4a;color:#fff;font-weight:800;font-size:17px;border-radius:999px;padding:15px 30px;min-height:52px}
+#orderBtn:disabled{opacity:.45;cursor:default}</style></head><body>
+<div class="banner">Demo concept — not live · Prices from their public website</div>
+<header><div class="eyebrow">Bakery · Cake maker · London</div>
+<h1>Clapham Cakes</h1><p class="tag">Postal boxes and cupcakes, ordered in one tap.</p>
+<p class="intro">Tap what you want, add a note, and the order arrives on WhatsApp already written out.</p><div class="meta">Instagram @clapham_cakes</div></header>
+<main><div class="grid"><div class="card"><div class="tile">C</div><h3>Cupcakes</h3><p class="price">from £3.85 each</p><div class="row"><button class="add" id="add0" onclick="addItem(0)">Add</button><span class="qty" id="qty0"><button onclick="decItem(0)" aria-label="-">−</button><span id="q0">0</span><button onclick="addItem(0)" aria-label="+">+</button></span></div></div><div class="card"><div class="tile">M</div><h3>Mini Cupcakes</h3><p class="price">from £2.00 each</p><div class="row"><button class="add" id="add1" onclick="addItem(1)">Add</button><span class="qty" id="qty1"><button onclick="decItem(1)" aria-label="-">−</button><span id="q1">0</span><button onclick="addItem(1)" aria-label="+">+</button></span></div></div><div class="card"><div class="tile">C</div><h3>Cakes</h3><p class="price">from £70.00</p><div class="row"><button class="add" id="add2" onclick="addItem(2)">Add</button><span class="qty" id="qty2"><button onclick="decItem(2)" aria-label="-">−</button><span id="q2">0</span><button onclick="addItem(2)" aria-label="+">+</button></span></div></div><div class="card"><div class="tile">H</div><h3>Heart Cakes</h3><p class="price">from £70.00</p><div class="row"><button class="add" id="add3" onclick="addItem(3)">Add</button><span class="qty" id="qty3"><button onclick="decItem(3)" aria-label="-">−</button><span id="q3">0</span><button onclick="addItem(3)" aria-label="+">+</button></span></div></div><div class="card"><div class="tile">N</div><h3>Number/Letter Cakes — Fruity Large</h3><p class="price">from £105.00 each</p><div class="row"><button class="add" id="add4" onclick="addItem(4)">Add</button><span class="qty" id="qty4"><button onclick="decItem(4)" aria-label="-">−</button><span id="q4">0</span><button onclick="addItem(4)" aria-label="+">+</button></span></div></div><div class="card"><div class="tile">U</div><h3>Ultimate Treat Box</h3><p class="price">£70.00</p><div class="row"><button class="add" id="add5" onclick="addItem(5)">Add</button><span class="qty" id="qty5"><button onclick="decItem(5)" aria-label="-">−</button><span id="q5">0</span><button onclick="addItem(5)" aria-label="+">+</button></span></div></div><div class="card"><div class="tile">P</div><h3>Postal Brownie Boxes — 6 Squares</h3><p class="price">£20.00</p><div class="row"><button class="add" id="add6" onclick="addItem(6)">Add</button><span class="qty" id="qty6"><button onclick="decItem(6)" aria-label="-">−</button><span id="q6">0</span><button onclick="addItem(6)" aria-label="+">+</button></span></div></div><div class="card"><div class="tile">P</div><h3>Postal Cake &amp; Brownie Box</h3><p class="price">£24.00</p><div class="row"><button class="add" id="add7" onclick="addItem(7)">Add</button><span class="qty" id="qty7"><button onclick="decItem(7)" aria-label="-">−</button><span id="q7">0</span><button onclick="addItem(7)" aria-label="+">+</button></span></div></div></div>
+<input class="note" id="note" placeholder="Note (date, personalisation, delivery…)">
+<section class="how"><h2>How it works</h2><div class="steps"><div class="step"><b>1 · Choose</b><p>Tap items and adjust quantities.</p></div><div class="step"><b>2 · Add a note</b><p>Date, message or personalisation.</p></div><div class="step"><b>3 · Send on WhatsApp</b><p>The order arrives already written out — no back-and-forth.</p></div></div></section></main>
+<footer>Prices exactly as published on their website. The live version connects their real WhatsApp number and photos.<br>Demo concept — not live · Prices from their public website</footer>
+<div id="bar"><span id="count"></span><button id="orderBtn" onclick="order()">Order on WhatsApp</button></div>
+<script>const WA="44000000000",ITEMS=[["Cupcakes", "from £3.85 each"], ["Mini Cupcakes", "from £2.00 each"], ["Cakes", "from £70.00"], ["Heart Cakes", "from £70.00"], ["Number/Letter Cakes — Fruity Large", "from £105.00 each"], ["Ultimate Treat Box", "£70.00"], ["Postal Brownie Boxes — 6 Squares", "£20.00"], ["Postal Cake & Brownie Box", "£24.00"]],qty=ITEMS.map(()=>0);
+function render(){let n=0;ITEMS.forEach((it,i)=>{n+=qty[i];
+document.getElementById('q'+i).textContent=qty[i];
+document.getElementById('qty'+i).style.display=qty[i]?'flex':'none';
+document.getElementById('add'+i).style.display=qty[i]?'none':'inline-block';});
+document.getElementById('count').textContent=n?n+' item(s)':'Choose at least one item';
+document.getElementById('orderBtn').disabled=!n;}
+function addItem(i){qty[i]++;render();}
+function decItem(i){if(qty[i]>0)qty[i]--;render();}
+function order(){const lines=["Hi Clapham Cakes, I'd like to order:"];ITEMS.forEach((it,i)=>{if(qty[i])lines.push('- '+qty[i]+' x '+it[0]+' ('+it[1]+')');});
+const note=document.getElementById('note').value.trim();if(note)lines.push('Note: '+note);
+window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(lines.join('\n')),'_blank');}
+render();</script></body></html>
