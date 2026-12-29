@@ -1,0 +1,48 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Efecto Fisio — demo de reserva de fisioterapia en Madrid</title><meta name="description" content="Demo concept landing page for physiotherapy appointments near Goya, Madrid."><style>
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}body{font-family:Georgia,'Times New Roman',serif;color:#14202b;background:#f7f5f0;line-height:1.6}
+.sans,button,input,select,label,small,.btn,.eyebrow,.tag{font-family:system-ui,-apple-system,'Segoe UI',sans-serif}
+.banner{background:#14202b;color:#f5c542;text-align:center;padding:10px 16px;font:700 .8rem system-ui;letter-spacing:.06em;position:sticky;top:0;z-index:60}
+nav{position:sticky;top:38px;z-index:50;background:rgba(247,245,240,.92);backdrop-filter:blur(12px);border-bottom:1px solid #e3ddd0}
+.navin{max-width:1100px;margin:auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.logo{font-weight:800;font-size:1.15rem}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:15px 26px;border-radius:999px;font-weight:800;text-decoration:none;min-height:52px;border:0;cursor:pointer;transition:.2s}
+.btn:hover{transform:translateY(-2px)} .primary{background:#0f766e;color:#fff;box-shadow:0 12px 28px rgba(15,118,110,.3)} .ghost{background:#fff;color:#14202b;border:1px solid #d8d0bf}
+.wrap{max-width:1100px;margin:auto;padding:0 20px}.hero{padding:76px 0 64px;background:radial-gradient(900px 520px at 92% -10%,rgba(20,184,166,.25),transparent 60%),radial-gradient(700px 420px at -10% 110%,rgba(245,197,66,.25),transparent 60%)}
+.eyebrow{text-transform:uppercase;letter-spacing:.24em;font-size:.75rem;font-weight:800;color:#0f766e}
+h1{font-size:clamp(2.5rem,7vw,4.6rem);line-height:1.03;margin:16px 0;font-weight:600}h1 em{color:#0f766e}
+.lede{font-size:clamp(1.05rem,2.6vw,1.3rem);max-width:36em;color:#3d4c5a}.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.trust{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}.trust span{background:#fff;border:1px solid #e3ddd0;border-radius:999px;padding:9px 16px;font:700 .9rem system-ui}
+section{padding:60px 0}h2{font-size:clamp(1.8rem,4.5vw,2.6rem);line-height:1.15;margin-bottom:10px}.sub{color:#52636f;max-width:40em;margin-bottom:30px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card{background:#fff;border:1px solid #e7e0d2;border-radius:22px;padding:26px;box-shadow:0 12px 32px rgba(20,32,43,.07);transition:.25s}.card:hover{transform:translateY(-4px)}
+.card h3{margin-bottom:8px}.price{font:800 1.1rem system-ui;color:#0f766e;margin-top:14px}.book{font:800 .95rem system-ui;color:#0f766e;text-decoration:none;display:inline-block;margin-top:10px}
+.steps{counter-reset:s}.step{position:relative;padding-left:64px}.step:before{counter-increment:s;content:counter(s);position:absolute;left:22px;top:22px;width:34px;height:34px;border-radius:50%;background:#0f766e;color:#fff;display:grid;place-items:center;font:800 1rem system-ui}
+.gallery{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}.tile{aspect-ratio:4/5;border-radius:20px;display:flex;align-items:flex-end;padding:18px;color:#fff;font:800 1rem system-ui;text-shadow:0 1px 10px rgba(0,0,0,.5)}
+details{background:#fff;border:1px solid #e7e0d2;border-radius:16px;padding:18px 20px;margin-bottom:12px}summary{font-weight:700;cursor:pointer}
+form.card{max-width:560px}input,select{width:100%;padding:14px;margin:8px 0 14px;border-radius:12px;border:1px solid #cfc7b4;font-size:1rem;background:#fff}
+label{font-weight:700;font-size:.92rem}.consent{font-weight:400;display:flex;gap:10px;align-items:flex-start}.consent input{width:auto;margin-top:4px}
+footer{padding:48px 0 120px;text-align:center;color:#52636f}.sticky{position:fixed;left:12px;right:12px;bottom:12px;z-index:70;display:flex}.sticky a{flex:1;box-shadow:0 14px 34px rgba(0,0,0,.3)}
+.reveal{animation:rise .8s ease both}@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@media(min-width:760px){.sticky{left:auto;right:22px;bottom:22px}.sticky a{flex:none;padding-left:36px;padding-right:36px}}
+</style></head><body>
+<div class="banner">Demo concept — not live, no bookings taken / Concepto demo: no es una página oficial ni recoge reservas</div>
+<nav><div class="navin"><span class="logo">Efecto Fisio</span><a class="btn primary" style="padding:11px 20px;min-height:44px" href="#book">Reservar cita</a></div></nav>
+<header class="hero"><div class="wrap reveal"><p class="eyebrow">Goya · Madrid</p><h1>Fisioterapia cerca de Goya, <em>reserva en minutos</em></h1><p class="lede">Equipo de 3 fisioterapeutas en Calle Duque de Sesto 7: fisioterapia deportiva, neurológica, osteopatía y ATM.</p>
+<div class="cta"><a class="btn primary" href="#book">💬 Reservar por WhatsApp</a><a class="btn ghost" href="https://www.efectofisio.com/" target="_blank" rel="noopener">Web oficial</a></div>
+<div class="trust"><span>Cerca de Goya</span><span>3 fisioterapeutas</span><span>Primera sesión 39 €</span></div></div></header>
+<section><div class="wrap"><h2>Servicios</h2><p class="sub">Primera sesión y bonos publicados en su web.</p><div class="grid"><article class="card reveal"><h3>Primera sesión</h3><p>Valoración y primera sesión de fisioterapia.</p><p class="price">39 €</p><a class="book" href="#book">Reservar →</a></article><article class="card reveal"><h3>Sesión</h3><p>Sesión de fisioterapia / osteopatía / ATM.</p><p class="price">45 €</p><a class="book" href="#book">Reservar →</a></article><article class="card reveal"><h3>Bonos</h3><p>Bonos de 5 y 10 sesiones disponibles.</p><p class="price">5 / 10 sesiones</p><a class="book" href="#book">Reservar →</a></article></div></div></section>
+<section style="background:#fff"><div class="wrap"><h2>Cómo funciona la reserva</h2><p class="sub">Elige servicio y horario preferido; la clínica confirma por WhatsApp.</p><div class="grid steps"><article class="card step"><h3>1. Elige</h3><p>Selecciona el servicio y un horario que te encaje.</p></article><article class="card step"><h3>2. Confirmación</h3><p>La clínica confirma la fecha y hora por WhatsApp.</p></article><article class="card step"><h3>3. Recordatorio</h3><p>Recibes un recordatorio antes de la cita; puedes reprogramar respondiendo al mensaje.</p></article></div></div></section>
+<section><div class="wrap"><h2>La clínica</h2><p class="sub">Concepto visual de demostración.</p><div class="gallery"><div class="tile" style="background:linear-gradient(160deg,#14b8a6,#134e4a)">Fisio deportiva</div><div class="tile" style="background:linear-gradient(160deg,#0ea5e9,#075985)">Osteopatía</div><div class="tile" style="background:linear-gradient(160deg,#5eead4,#0f766e)">ATM</div><div class="tile" style="background:linear-gradient(160deg,#f5c542,#b45309)">Goya</div></div></div></section>
+<section id="book"><div class="wrap"><h2>Pide tu cita</h2><p class="sub">Demo: este formulario no envía ni guarda datos.</p>
+<form class="card" onsubmit="event.preventDefault();this.querySelector('.done').textContent='Demo: no se ha enviado ninguna reserva.';">
+<label>Nombre<input required placeholder="Nombre"></label>
+<label>WhatsApp<input required inputmode="tel" placeholder="+34 / +44 …"></label>
+<label>Servicio<select><option>Primera sesión</option><option>Sesión</option><option>Bonos</option></select></label>
+<label>Horario preferido<select><option>Mañana</option><option>Mediodía</option><option>Tarde</option><option>Sábado por la mañana</option></select></label>
+<label class="consent"><input type="checkbox" required><span>Acepto que el negocio y su proveedor de reservas me contacten por WhatsApp/teléfono/email para gestionar y recordarme esta cita. Puedo retirar el consentimiento respondiendo STOP.</span></label>
+<button class="btn primary" style="width:100%;margin-top:16px" type="submit">💬 Reservar por WhatsApp</button>
+<p class="done" style="margin-top:12px;font-weight:700"></p><small>No compartas información médica detallada aquí; la clínica lo tratará directamente contigo.</small></form></div></section>
+<section><div class="wrap"><h2>Preguntas frecuentes</h2><details><summary>¿Cuánto cuesta la primera sesión?</summary><p>39 € según la web oficial; la sesión es 45 €.</p></details><details><summary>¿Dónde está?</summary><p>En Calle Duque de Sesto 7, Madrid, cerca de Goya.</p></details><details><summary>¿Esta página recoge reservas?</summary><p>No. Es un concepto demo; no envía ni guarda datos.</p></details></div></section>
+<footer><div class="wrap"><p><strong>Efecto Fisio</strong> · Calle Duque de Sesto 7, Madrid</p><p>Concepto demo creado a partir de información pública. No es la página oficial de la clínica ni se afirma que sea cliente.</p></div></footer>
+<div class="sticky"><a class="btn primary" href="#book">💬 Reservar cita</a></div>
+</body></html>
