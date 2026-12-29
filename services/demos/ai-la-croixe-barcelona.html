@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<!--
+  GenAI demo-chatbot template — Vipul Tiwari outreach (point 6, approved 2026-12-26)
+  HOW TO USE (per prospect, ~15 min):
+    1. Copy this file to demo-<business-slug>.html
+    2. Replace placeholders: LA CROIXÉ, Moda invitada, Barcelona y Madrid, Hablar con el equipo
+    3. Replace FAQ_DATA with 8-12 entries built ONLY from the business's public website.
+       Note the source page in a comment beside each entry while building.
+       No invented prices/services. No medical/legal advice — booking/info + handoff only.
+    4. Set SUGGESTED_QUESTIONS to 4-6 questions the demo can actually answer.
+    5. Test: each chip, one paraphrase, one off-topic/advice question (must fall back to handoff).
+  HONESTY: This is a scripted, FAQ-grounded demo concept — NOT a live AI model.
+  Never remove the "Demo concept" banner. Business name in plain text only;
+  no copied logos/photos/brand assets.
+-->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LA CROIXÉ — Assistant demo concept</title>
+<meta name="description" content="Demo concept assistant for LA CROIXÉ (Moda invitada, Barcelona y Madrid), answering from its public website. Not live.">
+<style>
+  :root{
+    --accent:#7c2d3e; --accent-dark:#5f2130; --accent-soft:#f7e8ec;
+    --ink:#14201d; --muted:#5b6b66; --line:#dfe7e3;
+    --bg:#eef3f1; --card:#ffffff; --user:#7c2d3e; --bot:#f2f6f4;
+    --radius:18px; --shadow:0 18px 45px rgba(15,60,52,.16);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:linear-gradient(180deg,#e7f0ed 0%,var(--bg) 220px);
+    color:var(--ink); min-height:100dvh;
+    display:flex; align-items:stretch; justify-content:center;
+  }
+  .shell{width:100%; max-width:520px; display:flex; flex-direction:column; min-height:100dvh; background:var(--card)}
+  @media (min-width:640px){
+    body{align-items:center; padding:28px 16px}
+    .shell{min-height:min(820px,calc(100dvh - 56px)); border:1px solid var(--line);
+           border-radius:26px; box-shadow:var(--shadow); overflow:hidden}
+  }
+  /* Demo banner — never remove */
+  .demo-banner{
+    background:#fff7e0; color:#6b5310; border-bottom:1px solid #f0dfae;
+    font-size:12.5px; line-height:1.45; text-align:center; padding:9px 16px; font-weight:600;
+  }
+  .demo-banner span{font-weight:400}
+  header{
+    display:flex; align-items:center; gap:12px; padding:16px 18px 14px;
+    border-bottom:1px solid var(--line); background:var(--card);
+  }
+  .avatar{
+    width:44px;height:44px;border-radius:50%;flex:0 0 44px;
+    background:var(--accent); color:#fff; display:grid; place-items:center;
+    font-size:19px; font-weight:700; letter-spacing:.02em;
+  }
+  .head-text{min-width:0; flex:1}
+  .head-text h1{margin:0; font-size:17px; line-height:1.25; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .head-text p{margin:2px 0 0; font-size:13px; color:var(--muted); display:flex; align-items:center; gap:6px}
+  .dot{width:8px;height:8px;border-radius:50%;background:#22a06b;display:inline-block;flex:0 0 8px}
+  .handoff-btn{
+    flex:0 0 auto; border:1px solid var(--accent); color:var(--accent-dark); background:var(--accent-soft);
+    font:inherit; font-size:13px; font-weight:600; padding:8px 12px; border-radius:999px; cursor:pointer;
+  }
+  .handoff-btn:hover{background:#d7ece7}
+  .handoff-btn:focus-visible, .chip:focus-visible, .send:focus-visible, input:focus-visible{
+    outline:3px solid rgba(15,118,110,.35); outline-offset:2px;
+  }
+  main#chat{
+    flex:1; overflow-y:auto; padding:18px 16px 8px; display:flex; flex-direction:column; gap:10px;
+    scroll-behavior:smooth; -webkit-overflow-scrolling:touch;
+  }
+  .row{display:flex; max-width:88%}
+  .row.bot{align-self:flex-start}
+  .row.user{align-self:flex-end; flex-direction:row-reverse}
+  .bubble{
+    padding:11px 14px; border-radius:var(--radius); font-size:15px; line-height:1.5;
+    white-space:pre-wrap; overflow-wrap:anywhere;
+  }
+  .bot .bubble{background:var(--bot); border:1px solid var(--line); border-bottom-left-radius:6px}
+  .user .bubble{background:var(--user); color:#fff; border-bottom-right-radius:6px}
+  .bubble a{color:inherit; font-weight:600}
+  .typing{display:inline-flex; gap:5px; padding:14px 16px}
+  .typing i{width:7px;height:7px;border-radius:50%;background:#9db5ae;animation:blink 1.1s infinite}
+  .typing i:nth-child(2){animation-delay:.18s}.typing i:nth-child(3){animation-delay:.36s}
+  @keyframes blink{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-2px)}}
+  @media (prefers-reduced-motion:reduce){.typing i{animation:none} main#chat{scroll-behavior:auto}}
+  .chips{
+    display:flex; flex-wrap:wrap; gap:8px; padding:10px 16px 4px;
+  }
+  .chip{
+    font:inherit; font-size:13.5px; font-weight:550; cursor:pointer;
+    border:1px solid var(--line); background:#fff; color:var(--accent-dark);
+    padding:8px 13px; border-radius:999px;
+  }
+  .chip:hover{border-color:var(--accent); background:var(--accent-soft)}
+  form.composer{
+    display:flex; gap:9px; padding:12px 14px calc(12px + env(safe-area-inset-bottom));
+    border-top:1px solid var(--line); background:var(--card);
+  }
+  form.composer input{
+    flex:1; min-width:0; font:inherit; font-size:16px; /* 16px prevents iOS zoom */
+    padding:12px 15px; border:1px solid var(--line); border-radius:999px; background:#fbfcfc; color:var(--ink);
+  }
+  .send{
+    flex:0 0 auto; font:inherit; font-size:15px; font-weight:650; cursor:pointer;
+    border:0; border-radius:999px; padding:12px 19px; background:var(--accent); color:#fff;
+  }
+  .send:hover{background:var(--accent-dark)}
+  footer{
+    text-align:center; font-size:11.5px; color:var(--muted); line-height:1.5;
+    padding:0 18px calc(12px + env(safe-area-inset-bottom)); background:var(--card);
+  }
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="demo-banner" role="note">
+    Concepto demo — no está en vivo <span>· responde desde vuestra web pública · creado para revisión, no conectado a vuestros sistemas</span>
+  </div>
+
+  <header>
+    <div class="avatar" aria-hidden="true" id="avatarInitial">•</div>
+    <div class="head-text">
+      <h1 id="businessTitle">LA CROIXÉ</h1>
+      <p><span class="dot" aria-hidden="true"></span>Moda invitada · Barcelona y Madrid · responde al instante en la versión en vivo</p>
+    </div>
+    <button type="button" class="handoff-btn" id="handoffBtn">Hablar con el equipo</button>
+  </header>
+
+  <main id="chat" aria-live="polite" aria-label="Conversation"></main>
+
+  <nav class="chips" id="chips" aria-label="Suggested questions"></nav>
+
+  <form class="composer" id="composer" autocomplete="off">
+    <label class="sr-only" for="input">Ask a question</label>
+    <input id="input" type="text" placeholder="Pregunta por envíos, tallas, devoluciones…" maxlength="300">
+    <button class="send" type="submit">Enviar</button>
+  </form>
+
+  <footer>
+    Concepto creado por Vipul Tiwari desde la web pública de LA CROIXÉ. La versión en vivo usa un modelo de IA real basado en vuestro contenido aprobado, con captación de contactos y paso a una persona.
+  </footer>
+</div>
+
+<script>
+"use strict";
+/* ============================================================
+   CONFIG — replace per prospect. Public info only.
+   ============================================================ */
+var BUSINESS = {
+  "name": "LA CROIXÉ",
+  "sector": "Moda invitada",
+  "city": "Barcelona y Madrid",
+  "handoffLabel": "Hablar con el equipo",
+  "handoffText": "Claro — en la versión en vivo pasaría esta conversación al equipo de LA CROIXÉ con tu nombre y teléfono para que te respondan directamente. Para esta demo, contacta con LA CROIXÉ en info@lacroixe.com, en el +34 937 127 413 o por WhatsApp en el +34 649 316 167.",
+  "greeting": "¡Hola! Soy el asistente demo de LA CROIXÉ. Puedo responder desde su web pública: envíos, plazos, confección bajo pedido, cambios de talla y devoluciones. Para cualquier otra cosa, te paso con el equipo. ¿Qué quieres saber?"
+};
+
+/* FAQ dataset: { q: canonical question, keywords: [...], a: answer }
+   Replace ALL sample entries below with answers sourced from the
+   prospect's public website (note the source page in a comment).
+   Booking/info only — never medical or legal advice. */
+var FAQ_DATA = [
+  {
+    "q": "¿Cuánto cuesta el envío en España?",
+    "keywords": [
+      "envio",
+      "envío",
+      "cuesta envio",
+      "gastos envio",
+      "peninsula",
+      "península",
+      "enviar"
+    ],
+    "a": "En la península, el envío estándar tarda 3–5 días laborables y es gratuito en pedidos de más de 199 € (7 € por debajo); el exprés tarda 1–2 días y cuesta 12 €. Baleares: estándar 9 €, exprés 19 €. Canarias: estándar 19 €, exprés 49 €. También puedes recoger gratis en boutique cuando esté disponible para tu pedido."
+  },
+  {
+    "q": "¿Hacéis envíos internacionales?",
+    "keywords": [
+      "internacional",
+      "fuera de espana",
+      "europa",
+      "estados unidos",
+      "canada",
+      "extranjero"
+    ],
+    "a": "Sí. Unión Europea: estándar 29 € (3–6 días laborables), exprés 49 €. Estados Unidos y Canadá: estándar 99 € (5–8 días laborables), exprés 139 €. Otros destinos internacionales disponibles: estándar 99 € (7–9 días laborables), exprés 139 €. Los impuestos y gastos de aduana no incluidos corren por cuenta del destinatario cuando aplique."
+  },
+  {
+    "q": "¿Cuánto tarda un vestido bajo pedido?",
+    "keywords": [
+      "bajo pedido",
+      "made to order",
+      "confeccion",
+      "tarda vestido",
+      "plazo produccion",
+      "cape set"
+    ],
+    "a": "Algunos diseños, como el Cape Set, se confeccionan bajo pedido una vez confirmado el encargo. El plazo habitual de envío es de unas tres semanas, salvo que la ficha del producto indique otro plazo, y a eso se suma el tiempo de envío a destino. Si tienes una fecha especial, escribe antes de comprar a info@lacroixe.com."
+  },
+  {
+    "q": "¿Puedo cambiar la talla?",
+    "keywords": [
+      "cambio talla",
+      "cambiar talla",
+      "talla",
+      "exchange"
+    ],
+    "a": "Sí: para compras online puedes pedir un cambio de talla dentro de los 15 días naturales desde la recepción. El servicio es gratuito en península y Baleares, sujeto a disponibilidad. Escribe a info@lacroixe.com con tu número de pedido, el modelo y la talla que necesitas."
+  },
+  {
+    "q": "¿Cómo devuelvo una compra online?",
+    "keywords": [
+      "devolucion",
+      "devolución",
+      "devolver",
+      "retorno",
+      "desistimiento"
+    ],
+    "a": "En España y la UE tienes 15 días naturales desde la recepción para comunicar el desistimiento, y después 14 días naturales para enviar o entregar las prendas. Puedes devolver gratis en las boutiques de Barcelona o Madrid, pedir recogida a domicilio en península y Baleares por 7 € (se descuenta del reembolso), o enviarlo por tus medios. Empieza escribiendo a info@lacroixe.com con tu número de pedido."
+  },
+  {
+    "q": "¿Cuándo recibo el reembolso?",
+    "keywords": [
+      "reembolso",
+      "refund",
+      "dinero",
+      "cuando me devuelven"
+    ],
+    "a": "El reembolso se hace por el mismo método de pago, sin costes adicionales, y se procesa sin demora indebida y como máximo en 14 días naturales desde la comunicación del desistimiento. Pueden retenerlo hasta recibir las prendas o la prueba de envío. Si desistes de todo el pedido, también se reembolsa el método de entrega estándar más barato."
+  },
+  {
+    "q": "¿Hacéis vestidos a medida o personalizados?",
+    "keywords": [
+      "a medida",
+      "personalizado",
+      "atelier",
+      "custom",
+      "ajustes"
+    ],
+    "a": "Sí, el atelier ofrece ajustes de patrón individuales, cambios de diseño y tejidos o colores especiales fuera de las opciones estándar. Precio, especificaciones y plazo se acuerdan antes de confirmar el pedido. Ten en cuenta que las prendas claramente personalizadas no admiten cambios ni devoluciones por cambio de opinión una vez confirmado el encargo."
+  },
+  {
+    "q": "¿Qué pasa si mi pedido llega defectuoso o equivocado?",
+    "keywords": [
+      "defectuoso",
+      "equivocado",
+      "error",
+      "danado",
+      "dañado",
+      "problema pedido"
+    ],
+    "a": "Contacta con el equipo indicando tu número de pedido y, si puedes, fotografías. Gestionarán la solución adecuada sin que asumas gastos de envío derivados de su error o de una falta de conformidad legalmente cubierta. Email: info@lacroixe.com."
+  },
+  {
+    "q": "¿Puedo recoger en boutique?",
+    "keywords": [
+      "recoger",
+      "recogida",
+      "boutique",
+      "tienda",
+      "pickup"
+    ],
+    "a": "Sí: puedes seleccionar recogida gratuita en boutique cuando esté disponible para tu pedido, y también devolver gratis compras online en las boutiques de Barcelona o Madrid. La dirección de devoluciones es Calle Tavern 50, 08006 Barcelona."
+  },
+  {
+    "q": "¿Cómo contacto con LA CROIXÉ?",
+    "keywords": [
+      "contacto",
+      "telefono",
+      "teléfono",
+      "email",
+      "whatsapp",
+      "hablar"
+    ],
+    "a": "Email info@lacroixe.com, teléfono +34 937 127 413 y WhatsApp +34 649 316 167. El equipo ayuda con tallas, dudas sobre tu pedido y a encontrar el diseño para tu próxima ocasión especial."
+  }
+];
+
+var SUGGESTED_QUESTIONS = [
+  "¿Cuánto cuesta el envío en España?",
+  "¿Cuánto tarda un vestido bajo pedido?",
+  "¿Puedo cambiar la talla?",
+  "¿Cómo devuelvo una compra online?"
+];
+
+var FALLBACK_TEXT = "Eso no está en la información pública desde la que me crearon, así que no voy a inventarlo. En la versión en vivo tomaría tu nombre y teléfono y lo pasaría al equipo de LA CROIXÉ. También puedes pulsar «Hablar con el equipo» o probar una de las preguntas sugeridas.";
+
+/* Topics that must always hand off (no medical/legal advice in demos). */
+var HANDOFF_ONLY_PATTERNS = [
+  /\b(diagnos\w*|symptom\w*|pain|hurts?|bleeding|infection|medication|prescription|treatment for me|should i take)\b/i,
+  /\b(legal advice|my case|sue|lawsuit|court deadline|liable|compensation claim)\b/i,
+  /\b(diagnostico|sintomas|dolor|medicacion|asesoramiento legal|mi caso|demanda)\b/i
+];
+
+/* ============================================================
+   MATCHING LOGIC (pure functions — unit-testable in Node)
+   ============================================================ */
+function normalizeText(s) {
+  return String(s || "")
+    .toLowerCase()
+    .normalize("NFD").replace(/[\u0300-\u036f]/g, "")  // strip accents (ES-friendly)
+    .replace(/[^a-z0-9\s]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function scoreEntry(queryNorm, entry) {
+  var score = 0;
+  var words = queryNorm.split(" ");
+  (entry.keywords || []).forEach(function (kw) {
+    var k = normalizeText(kw);
+    if (!k) return;
+    if (k.indexOf(" ") !== -1) {            // phrase keyword
+      if (queryNorm.indexOf(k) !== -1) score += 3;
+    } else if (words.indexOf(k) !== -1) {   // exact word
+      score += 2;
+    } else if (k.length >= 4 && queryNorm.indexOf(k) !== -1) { // stem-ish substring
+      score += 1;
+    }
+  });
+  // Small bonus when the query closely matches the canonical question.
+  var qWords = normalizeText(entry.q).split(" ").filter(function (w) { return w.length > 3; });
+  qWords.forEach(function (w) { if (words.indexOf(w) !== -1) score += 0.5; });
+  return score;
+}
+
+/* Returns { entry, score } for the best match, or null (→ fallback/handoff).
+   Threshold: at least one real keyword hit (score >= 2). */
+function findBestAnswer(query, faqData) {
+  var q = normalizeText(query);
+  if (!q) return null;
+  for (var i = 0; i < HANDOFF_ONLY_PATTERNS.length; i++) {
+    if (HANDOFF_ONLY_PATTERNS[i].test(query)) return null; // advice-seeking → handoff
+  }
+  var best = null, bestScore = 0;
+  (faqData || FAQ_DATA).forEach(function (entry) {
+    var s = scoreEntry(q, entry);
+    if (s > bestScore) { bestScore = s; best = entry; }
+  });
+  return bestScore >= 2 ? { entry: best, score: bestScore } : null;
+}
+
+function answerFor(query) {
+  var hit = findBestAnswer(query, FAQ_DATA);
+  return hit ? hit.entry.a : FALLBACK_TEXT;
+}
+
+/* ============================================================
+   UI (browser only — guarded so Node can load the logic above)
+   ============================================================ */
+if (typeof document !== "undefined") {
+  (function () {
+    var chat = document.getElementById("chat");
+    var chipsEl = document.getElementById("chips");
+    var form = document.getElementById("composer");
+    var input = document.getElementById("input");
+
+    var initial = (BUSINESS.name || "?").replace(/^\{\{.*\}\}$/, "A").trim().charAt(0).toUpperCase() || "A";
+    document.getElementById("avatarInitial").textContent = initial;
+
+    function scrollDown() { chat.scrollTop = chat.scrollHeight; }
+
+    function addBubble(text, who) {
+      var row = document.createElement("div");
+      row.className = "row " + who;
+      var bubble = document.createElement("div");
+      bubble.className = "bubble";
+      bubble.textContent = text; // textContent only — never inject HTML from data/input
+      row.appendChild(bubble);
+      chat.appendChild(row);
+      scrollDown();
+      return row;
+    }
+
+    function botReply(text) {
+      var typing = addBubble("", "bot");
+      typing.firstChild.className = "bubble typing";
+      typing.firstChild.innerHTML = "<i></i><i></i><i></i>";
+      setTimeout(function () {
+        typing.remove();
+        addBubble(text, "bot");
+      }, 550);
+    }
+
+    function ask(text) {
+      var q = String(text || "").trim();
+      if (!q) return;
+      addBubble(q, "user");
+      botReply(answerFor(q));
+    }
+
+    SUGGESTED_QUESTIONS.forEach(function (q) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "chip";
+      b.textContent = q;
+      b.addEventListener("click", function () { ask(q); });
+      chipsEl.appendChild(b);
+    });
+
+    document.getElementById("handoffBtn").addEventListener("click", function () {
+      addBubble(BUSINESS.handoffLabel, "user");
+      botReply(BUSINESS.handoffText);
+    });
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      ask(input.value);
+      input.value = "";
+      input.focus();
+    });
+
+    addBubble(BUSINESS.greeting, "bot");
+  })();
+}
+
+/* Node export for testing the matching logic (inert in browsers). */
+if (typeof module !== "undefined" && module.exports) {
+  module.exports = {
+    BUSINESS: BUSINESS, FAQ_DATA: FAQ_DATA, SUGGESTED_QUESTIONS: SUGGESTED_QUESTIONS,
+    FALLBACK_TEXT: FALLBACK_TEXT, normalizeText: normalizeText,
+    scoreEntry: scoreEntry, findBestAnswer: findBestAnswer, answerFor: answerFor
+  };
+}
+</script>
+</body>
+</html>
