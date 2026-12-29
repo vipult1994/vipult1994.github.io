@@ -1,0 +1,60 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>G3 Fincas — Sample dashboard (demo concept)</title><meta name="description" content="Panel de ejemplo — ingresos, gastos, saldo, recibos pendientes e incidencias por comunidad, listo para enviar a los propietarios cada mes."><style>*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:#070d1a;color:#e8eef8}
+.banner{background:linear-gradient(90deg,#f59e0b,#fbbf24);color:#1a1205;font-weight:800;text-align:center;padding:11px 16px;letter-spacing:.05em;font-size:13px;position:sticky;top:0;z-index:5}
+.hero{background:radial-gradient(900px 420px at 85% -10%,#fbbf2455,transparent 60%),linear-gradient(135deg,#0b1526,#0f1e38);border-bottom:1px solid #1e2c47}
+.wrap{max-width:1140px;margin:auto;padding:0 22px}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0;gap:12px;flex-wrap:wrap}
+.brand{font-weight:900;font-size:19px}.brand span{color:#fbbf24}
+.pill{border:1px solid #fbbf24;color:#fbbf24;border-radius:99px;padding:7px 14px;font-size:13px;font-weight:700;text-decoration:none}
+.eyebrow{color:#fbbf24;font-weight:800;letter-spacing:.14em;font-size:12px;margin-top:26px}
+h1{font-size:clamp(30px,5vw,50px);line-height:1.06;margin:12px 0;max-width:820px;letter-spacing:-.02em}
+.sub{color:#a8b7cf;font-size:17px;max-width:720px;line-height:1.55}
+.price{display:inline-block;margin:20px 0 34px;background:#101d33;border:1px solid #26395c;border-radius:14px;padding:13px 18px;font-weight:800}
+.price b{color:#fbbf24;font-size:19px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin:26px 0 6px}
+.controls label{font-size:12px;color:#8fa3c0;display:grid;gap:6px;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+select,input,button{padding:11px 14px;border-radius:10px;border:1px solid #2a3d5f;background:#101d33;color:#e8eef8;font-size:15px;min-height:44px}
+button{background:linear-gradient(135deg,#d97706,#fbbf24);color:#fff;border:0;cursor:pointer;font-weight:800}
+button.ghost{background:#101d33;border:1px solid #2a3d5f}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:18px 0}
+.card,.panel{background:linear-gradient(180deg,#111e35,#0d1830);border:1px solid #223556;border-radius:18px;padding:20px;box-shadow:0 14px 34px rgba(0,0,0,.28)}
+.label{color:#8fa3c0;font-size:12px;text-transform:uppercase;letter-spacing:.09em;font-weight:800}
+.value{font-size:36px;font-weight:900;margin:8px 0 4px;letter-spacing:-.02em}.delta{color:#34d399;font-size:14px;font-weight:700}
+.cols{display:grid;grid-template-columns:1.25fr 1fr;gap:14px;margin:14px 0}@media(max-width:820px){.cols{grid-template-columns:1fr}.bar-row{grid-template-columns:110px 1fr 44px!important}table{font-size:14px}}
+.panel h3{margin:2px 0 16px;font-size:17px}
+.bar-row{display:grid;grid-template-columns:150px 1fr 48px;gap:12px;align-items:center;margin:13px 0}
+.track{height:13px;background:#1c2c4a;border-radius:99px;overflow:hidden}.fill{height:100%;background:linear-gradient(90deg,#d97706,#fbbf24);border-radius:99px}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:11px 9px;border-bottom:1px solid #223556}th{color:#8fa3c0;font-size:12px;text-transform:uppercase;letter-spacing:.07em}
+.status{background:#16263f;border:1px solid #2a3d5f;border-radius:99px;padding:4px 10px;font-size:13px;white-space:nowrap}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:14px 0 30px}
+.how p{color:#a8b7cf;line-height:1.55;margin:8px 0 0}
+footer{color:#7d90ae;text-align:center;padding:26px 18px 38px;font-size:13px;line-height:1.6}
+footer a{color:#fbbf24}
+.msg{color:#8fa3c0;min-height:20px}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}.card,.panel{animation:rise .5s ease both}
+</style></head><body>
+<div class="banner">DATOS DE MUESTRA — CONCEPTO DEMO · No son datos reales de la empresa</div>
+<header class="hero"><div class="wrap"><div class="nav"><div class="brand">G3 Fincas <span>· dashboard</span></div>
+<a class="pill" href="https://vipult1994.github.io/services/">Services &amp; demos →</a></div>
+<div class="eyebrow">ADMINISTRACIÓN DE FINCAS · MADRID Y TRES CANTOS</div><h1>El informe económico mensual, sin montar cada comunidad a mano.</h1><p class="sub">Panel de ejemplo — ingresos, gastos, saldo, recibos pendientes e incidencias por comunidad, listo para enviar a los propietarios cada mes.</p>
+<div class="price">Real version: <b>799 € puesta en marcha + 99 €/mes</b> · built from your exports, no credentials needed</div></div></header>
+<main class="wrap">
+<div class="controls"><label>Desde<input type="date" id="from" value="2026-11-01"></label><label>Hasta<input type="date" id="to" value="2026-11-30"></label>
+<label>&nbsp;<select id="seg"><option value="">Todas las zonas</option></select></label>
+<button id="apply">Aplicar filtros</button><button id="export" class="ghost">Exportar CSV (muestra)</button></div>
+<section class="grid"><div class="card"><div class="label">Comunidades</div><div class="value">48</div><div class="delta">Madrid · Tres Cantos</div></div><div class="card"><div class="label">Ingresos · nov</div><div class="value">186.420 €</div><div class="delta">▲ 1,4% vs oct</div></div><div class="card"><div class="label">Recibos pendientes</div><div class="value">11.280 €</div><div class="delta">23 propietarios</div></div><div class="card"><div class="label">Incidencias abiertas</div><div class="value">31</div><div class="delta">7 prioritarias</div></div></section>
+<section class="cols"><div class="panel"><h3>Ingresos de comunidades — últimos 6 meses (muestra)</h3><svg viewBox="0 0 300 100" width="100%" height="110" role="img"><polyline points="10,86 66,68 122,55 178,42 234,33 290,22" fill="none" stroke="#fbbf24" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="86" r="4" fill="#fbbf24"/><circle cx="66" cy="68" r="4" fill="#fbbf24"/><circle cx="122" cy="55" r="4" fill="#fbbf24"/><circle cx="178" cy="42" r="4" fill="#fbbf24"/><circle cx="234" cy="33" r="4" fill="#fbbf24"/><circle cx="290" cy="22" r="4" fill="#fbbf24"/></svg>
+<div style="display:flex;justify-content:space-between;color:#8fa3c0;font-size:13px;padding:0 4px"><span>Jun</span><span>Jul</span><span>Ago</span><span>Sep</span><span>Oct</span><span>Nov</span></div></div>
+<div class="panel"><h3>Cobro de recibos por zona (muestra)</h3><div class="bar-row"><span>Madrid capital</span><div class="track"><div class="fill" style="width:97%"></div></div><b>97%</b></div><div class="bar-row"><span>Tres Cantos</span><div class="track"><div class="fill" style="width:96%"></div></div><b>96%</b></div><div class="bar-row"><span>Garajes</span><div class="track"><div class="fill" style="width:94%"></div></div><b>94%</b></div><div class="bar-row"><span>Mancomunidades</span><div class="track"><div class="fill" style="width:92%"></div></div><b>92%</b></div></div></section>
+<section class="panel"><h3>Comunidades que necesitan atención (muestra)</h3><div style="overflow-x:auto"><table><thead><tr><th>Zona</th><th>Asunto</th><th>Valor</th><th>Estado</th></tr></thead><tbody id="tbody"><tr><td>Madrid capital</td><td>Comunidad A — recibos vencidos</td><td><b>3.420 €</b></td><td><span class="status">Reclamar</span></td></tr><tr><td>Tres Cantos</td><td>Reparación de ascensor</td><td><b>1.850 €</b></td><td><span class="status">Presupuesto</span></td></tr><tr><td>Garajes</td><td>Siniestro — puerta automática</td><td><b>—</b></td><td><span class="status">Seguimiento</span></td></tr><tr><td>Mancomunidades</td><td>Junta pendiente de acta</td><td><b>—</b></td><td><span class="status">Preparar</span></td></tr><tr><td>Madrid capital</td><td>Saldo bajo para derrama</td><td><b>2.100 €</b></td><td><span class="status">Revisar</span></td></tr></tbody></table></div><p id="msg" class="msg"></p></section>
+<section class="how"><div class="card"><b>1 · Vuestras exportaciones</b><p>CSV/Excel de vuestro programa de gestión — sin credenciales ni acceso.</p></div><div class="card"><b>2 · Actualización automática</b><p>Ingresos, gastos, saldo y pendientes al día por comunidad.</p></div><div class="card"><b>3 · Informe mensual</b><p>PDF mensual para propietarios desde la misma vista en vivo.</p></div></section>
+</main><footer>Concepto demo de Vipul Tiwari · Solo datos de muestra · La versión real funciona con vuestras exportaciones — sin credenciales.<br><a href="https://vipult1994.github.io/">Vipul Tiwari — portfolio</a> · <a href="https://vipult1994.github.io/services/">All services &amp; demos</a></footer>
+<script>
+const rows=[...document.querySelectorAll('#tbody tr')];const seg=document.getElementById('seg');
+[...new Set(rows.map(r=>r.cells[0].textContent))].forEach(s=>{const o=document.createElement('option');o.value=s;o.textContent=s;seg.appendChild(o);});
+document.getElementById('apply').onclick=()=>{let n=0;rows.forEach(r=>{const show=!seg.value||r.cells[0].textContent===seg.value;r.style.display=show?'':'none';if(show)n++;});
+document.getElementById('msg').textContent=n+' filas de muestra · '+document.getElementById('from').value+' → '+document.getElementById('to').value;};
+document.getElementById('export').onclick=()=>{const q=s=>'"'+s.replace(/"/g,'""')+'"';
+const csv='Zona,Asunto,Valor,Estado\n'+rows.filter(r=>r.style.display!=='none').map(r=>[...r.cells].map(c=>q(c.textContent.trim())).join(',')).join('\n');
+const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='sample-dashboard-export.csv';a.click();};
+</script></body></html>
