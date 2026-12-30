@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<!--
+  GenAI demo-chatbot template — Vipul Tiwari outreach (point 6, approved 2026-12-26)
+  HOW TO USE (per prospect, ~15 min):
+    1. Copy this file to demo-<business-slug>.html
+    2. Replace placeholders: HĒRBERA, Dermocosmética botánica, Madrid, Hablar con el equipo
+    3. Replace FAQ_DATA with 8-12 entries built ONLY from the business's public website.
+       Note the source page in a comment beside each entry while building.
+       No invented prices/services. No medical/legal advice — booking/info + handoff only.
+    4. Set SUGGESTED_QUESTIONS to 4-6 questions the demo can actually answer.
+    5. Test: each chip, one paraphrase, one off-topic/advice question (must fall back to handoff).
+  HONESTY: This is a scripted, FAQ-grounded demo concept — NOT a live AI model.
+  Never remove the "Demo concept" banner. Business name in plain text only;
+  no copied logos/photos/brand assets.
+-->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HĒRBERA — Assistant demo concept</title>
+<meta name="description" content="Demo concept assistant for HĒRBERA (Dermocosmética botánica, Madrid), answering from its public website. Not live.">
+<style>
+  :root{
+    --accent:#4a6741; --accent-dark:#374e31; --accent-soft:#edf2ea;
+    --ink:#14201d; --muted:#5b6b66; --line:#dfe7e3;
+    --bg:#eef3f1; --card:#ffffff; --user:#4a6741; --bot:#f2f6f4;
+    --radius:18px; --shadow:0 18px 45px rgba(15,60,52,.16);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:linear-gradient(180deg,#e7f0ed 0%,var(--bg) 220px);
+    color:var(--ink); min-height:100dvh;
+    display:flex; align-items:stretch; justify-content:center;
+  }
+  .shell{width:100%; max-width:520px; display:flex; flex-direction:column; min-height:100dvh; background:var(--card)}
+  @media (min-width:640px){
+    body{align-items:center; padding:28px 16px}
+    .shell{min-height:min(820px,calc(100dvh - 56px)); border:1px solid var(--line);
+           border-radius:26px; box-shadow:var(--shadow); overflow:hidden}
+  }
+  /* Demo banner — never remove */
+  .demo-banner{
+    background:#fff7e0; color:#6b5310; border-bottom:1px solid #f0dfae;
+    font-size:12.5px; line-height:1.45; text-align:center; padding:9px 16px; font-weight:600;
+  }
+  .demo-banner span{font-weight:400}
+  header{
+    display:flex; align-items:center; gap:12px; padding:16px 18px 14px;
+    border-bottom:1px solid var(--line); background:var(--card);
+  }
+  .avatar{
+    width:44px;height:44px;border-radius:50%;flex:0 0 44px;
+    background:var(--accent); color:#fff; display:grid; place-items:center;
+    font-size:19px; font-weight:700; letter-spacing:.02em;
+  }
+  .head-text{min-width:0; flex:1}
+  .head-text h1{margin:0; font-size:17px; line-height:1.25; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .head-text p{margin:2px 0 0; font-size:13px; color:var(--muted); display:flex; align-items:center; gap:6px}
+  .dot{width:8px;height:8px;border-radius:50%;background:#22a06b;display:inline-block;flex:0 0 8px}
+  .handoff-btn{
+    flex:0 0 auto; border:1px solid var(--accent); color:var(--accent-dark); background:var(--accent-soft);
+    font:inherit; font-size:13px; font-weight:600; padding:8px 12px; border-radius:999px; cursor:pointer;
+  }
+  .handoff-btn:hover{background:#d7ece7}
+  .handoff-btn:focus-visible, .chip:focus-visible, .send:focus-visible, input:focus-visible{
+    outline:3px solid rgba(15,118,110,.35); outline-offset:2px;
+  }
+  main#chat{
+    flex:1; overflow-y:auto; padding:18px 16px 8px; display:flex; flex-direction:column; gap:10px;
+    scroll-behavior:smooth; -webkit-overflow-scrolling:touch;
+  }
+  .row{display:flex; max-width:88%}
+  .row.bot{align-self:flex-start}
+  .row.user{align-self:flex-end; flex-direction:row-reverse}
+  .bubble{
+    padding:11px 14px; border-radius:var(--radius); font-size:15px; line-height:1.5;
+    white-space:pre-wrap; overflow-wrap:anywhere;
+  }
+  .bot .bubble{background:var(--bot); border:1px solid var(--line); border-bottom-left-radius:6px}
+  .user .bubble{background:var(--user); color:#fff; border-bottom-right-radius:6px}
+  .bubble a{color:inherit; font-weight:600}
+  .typing{display:inline-flex; gap:5px; padding:14px 16px}
+  .typing i{width:7px;height:7px;border-radius:50%;background:#9db5ae;animation:blink 1.1s infinite}
+  .typing i:nth-child(2){animation-delay:.18s}.typing i:nth-child(3){animation-delay:.36s}
+  @keyframes blink{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-2px)}}
+  @media (prefers-reduced-motion:reduce){.typing i{animation:none} main#chat{scroll-behavior:auto}}
+  .chips{
+    display:flex; flex-wrap:wrap; gap:8px; padding:10px 16px 4px;
+  }
+  .chip{
+    font:inherit; font-size:13.5px; font-weight:550; cursor:pointer;
+    border:1px solid var(--line); background:#fff; color:var(--accent-dark);
+    padding:8px 13px; border-radius:999px;
+  }
+  .chip:hover{border-color:var(--accent); background:var(--accent-soft)}
+  form.composer{
+    display:flex; gap:9px; padding:12px 14px calc(12px + env(safe-area-inset-bottom));
+    border-top:1px solid var(--line); background:var(--card);
+  }
+  form.composer input{
+    flex:1; min-width:0; font:inherit; font-size:16px; /* 16px prevents iOS zoom */
+    padding:12px 15px; border:1px solid var(--line); border-radius:999px; background:#fbfcfc; color:var(--ink);
+  }
+  .send{
+    flex:0 0 auto; font:inherit; font-size:15px; font-weight:650; cursor:pointer;
+    border:0; border-radius:999px; padding:12px 19px; background:var(--accent); color:#fff;
+  }
+  .send:hover{background:var(--accent-dark)}
+  footer{
+    text-align:center; font-size:11.5px; color:var(--muted); line-height:1.5;
+    padding:0 18px calc(12px + env(safe-area-inset-bottom)); background:var(--card);
+  }
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="demo-banner" role="note">
+    Concepto demo — no está en vivo <span>· responde desde vuestra web pública · creado para revisión, no conectado a vuestros sistemas</span>
+  </div>
+
+  <header>
+    <div class="avatar" aria-hidden="true" id="avatarInitial">•</div>
+    <div class="head-text">
+      <h1 id="businessTitle">HĒRBERA</h1>
+      <p><span class="dot" aria-hidden="true"></span>Dermocosmética botánica · Madrid · responde al instante en la versión en vivo</p>
+    </div>
+    <button type="button" class="handoff-btn" id="handoffBtn">Hablar con el equipo</button>
+  </header>
+
+  <main id="chat" aria-live="polite" aria-label="Conversation"></main>
+
+  <nav class="chips" id="chips" aria-label="Suggested questions"></nav>
+
+  <form class="composer" id="composer" autocomplete="off">
+    <label class="sr-only" for="input">Ask a question</label>
+    <input id="input" type="text" placeholder="Pregunta por envíos, muestras, devoluciones…" maxlength="300">
+    <button class="send" type="submit">Enviar</button>
+  </form>
+
+  <footer>
+    Concepto creado por Vipul Tiwari desde la web pública de HĒRBERA. La versión en vivo usa un modelo de IA real basado en vuestro contenido aprobado, con captación de contactos y paso a una persona.
+  </footer>
+</div>
+
+<script>
+"use strict";
+/* ============================================================
+   CONFIG — replace per prospect. Public info only.
+   ============================================================ */
+var BUSINESS = {
+  "name": "HĒRBERA",
+  "sector": "Dermocosmética botánica",
+  "city": "Madrid",
+  "handoffLabel": "Hablar con el equipo",
+  "handoffText": "Claro — en la versión en vivo pasaría esta conversación al equipo de HĒRBERA con tu nombre y teléfono para que te respondan directamente. Para esta demo, contacta con pedidos@cosmeticsherbera.com o en el +34 910 26 29 89.",
+  "greeting": "¡Hola! Soy el asistente demo de HĒRBERA. Puedo responder desde su web pública: envíos, muestras gratuitas, recogida en el laboratorio, pagos y devoluciones. Para cualquier otra cosa, te paso con el equipo. ¿Qué quieres saber?"
+};
+
+/* FAQ dataset: { q: canonical question, keywords: [...], a: answer }
+   Replace ALL sample entries below with answers sourced from the
+   prospect's public website (note the source page in a comment).
+   Booking/info only — never medical or legal advice. */
+var FAQ_DATA = [
+  {
+    "q": "¿Cuánto cuesta el envío?",
+    "keywords": [
+      "envio",
+      "envío",
+      "cuesta envio",
+      "gastos envio",
+      "gratis envio",
+      "35"
+    ],
+    "a": "En península y Baleares, el envío estándar es gratuito en pedidos de 35 € o más (precio de productos con IVA, tras descuentos). Por debajo de 35 €, el coste se muestra antes de confirmar la compra. Los pedidos solo de muestras cuestan 5 € de envío, IVA incluido."
+  },
+  {
+    "q": "¿Cuánto tarda la entrega?",
+    "keywords": [
+      "tarda",
+      "plazo",
+      "entrega",
+      "dias",
+      "días",
+      "cuando llega"
+    ],
+    "a": "En la península el plazo habitual es de 1 a 3 días laborables desde la confirmación del pedido y el pago. Los pedidos se preparan de lunes a viernes, excepto festivos. Para otros destinos de la UE, el plazo se indica antes de confirmar la compra."
+  },
+  {
+    "q": "¿Enviáis a Canarias?",
+    "keywords": [
+      "canarias",
+      "islas canarias",
+      "tenerife",
+      "gran canaria"
+    ],
+    "a": "No directamente. Escribe a pedidos@cosmeticsherbera.com para conocer los puntos de venta y el distribuidor oficial en el archipiélago; las compras a través del distribuidor se rigen por sus propias condiciones."
+  },
+  {
+    "q": "¿Incluís muestras gratuitas?",
+    "keywords": [
+      "muestras",
+      "muestra",
+      "samples",
+      "gratis muestras"
+    ],
+    "a": "Sí: cinco muestras gratuitas en cada pedido que contenga al menos un producto a la venta, salvo rotura temporal de stock o condiciones promocionales indicadas antes de la compra. La selección depende de la disponibilidad y no se pueden elegir ni cambiar por dinero."
+  },
+  {
+    "q": "¿Puedo recoger mi pedido en Madrid?",
+    "keywords": [
+      "recoger",
+      "recogida",
+      "laboratorio",
+      "pickup",
+      "madrid recoger"
+    ],
+    "a": "Sí, recogida gratuita en HĒRBERA-Lab, Calle Rosario Romero 23, local 2, 28029 Madrid, de lunes a jueves de 8:00 a 16:30 y viernes de 8:00 a 14:00. Espera a recibir la confirmación de que tu pedido está listo antes de venir."
+  },
+  {
+    "q": "¿Qué métodos de pago aceptáis?",
+    "keywords": [
+      "pago",
+      "pagar",
+      "tarjeta",
+      "paypal",
+      "klarna",
+      "transferencia"
+    ],
+    "a": "Tarjeta de crédito o débito (Visa, Mastercard, American Express, Maestro, UnionPay), PayPal, Shop Pay, Apple Pay y Google Pay, Klarna según disponibilidad y aprobación, y transferencia bancaria — en ese caso la preparación empieza al confirmarse el pago."
+  },
+  {
+    "q": "¿Cómo devuelvo un producto?",
+    "keywords": [
+      "devolucion",
+      "devolución",
+      "devolver",
+      "devuelvo",
+      "desistimiento",
+      "retorno"
+    ],
+    "a": "Como consumidora puedes desistir en 14 días naturales desde la recepción, sin justificarlo, escribiendo a pedidos@cosmeticsherbera.com. Después tienes otros 14 días naturales para enviar los productos a Calle Rosario Romero 23, local 2, 28029 Madrid; el coste directo de la devolución lo asume la compradora. Ojo: los productos precintados desprecintados por higiene quedan excluidos del desistimiento."
+  },
+  {
+    "q": "¿Cuándo recibo el reembolso?",
+    "keywords": [
+      "reembolso",
+      "refund",
+      "dinero",
+      "devuelven"
+    ],
+    "a": "El reembolso se emite sin demora indebida y como máximo en 14 días naturales desde que comunicas el desistimiento, por el mismo método de pago. Pueden retenerlo hasta recibir los productos o la prueba de envío. Si desistes de todo el pedido, se incluye el coste de entrega estándar que hubieras pagado."
+  },
+  {
+    "q": "¿Qué hago si mi pedido llega dañado o equivocado?",
+    "keywords": [
+      "danado",
+      "dañado",
+      "equivocado",
+      "incorrecto",
+      "falta",
+      "problema pedido",
+      "garantia",
+      "garantía"
+    ],
+    "a": "Escribe cuanto antes a pedidos@cosmeticsherbera.com con tu número de pedido y qué ha pasado; si puedes, adjunta fotografías. La garantía legal por falta de conformidad es de tres años, con reparación o sustitución gratuita según el caso."
+  },
+  {
+    "q": "¿Cómo contacto con HĒRBERA?",
+    "keywords": [
+      "contacto",
+      "telefono",
+      "teléfono",
+      "email",
+      "hablar",
+      "pedido telefono"
+    ],
+    "a": "Email de pedidos y reclamaciones: pedidos@cosmeticsherbera.com. Teléfono: +34 910 26 29 89 — también puedes pedir asesoramiento y hacer tu pedido por teléfono o email. Dirección: Calle Rosario Romero 23, local 2, 28029 Madrid."
+  }
+];
+
+var SUGGESTED_QUESTIONS = [
+  "¿Cuánto cuesta el envío?",
+  "¿Incluís muestras gratuitas?",
+  "¿Puedo recoger mi pedido en Madrid?",
+  "¿Cómo devuelvo un producto?"
+];
+
+var FALLBACK_TEXT = "Eso no está en la información pública desde la que me crearon, así que no voy a inventarlo. En la versión en vivo tomaría tu nombre y teléfono y lo pasaría al equipo de HĒRBERA. También puedes pulsar «Hablar con el equipo» o probar una de las preguntas sugeridas.";
+
+/* Topics that must always hand off (no medical/legal advice in demos). */
+var HANDOFF_ONLY_PATTERNS = [
+  /\b(diagnos\w*|symptom\w*|pain|hurts?|bleeding|infection|medication|prescription|treatment for me|should i take)\b/i,
+  /\b(legal advice|my case|sue|lawsuit|court deadline|liable|compensation claim)\b/i,
+  /\b(diagnostico|sintomas|dolor|medicacion|asesoramiento legal|mi caso|demanda)\b/i
+];
+
+/* ============================================================
+   MATCHING LOGIC (pure functions — unit-testable in Node)
+   ============================================================ */
+function normalizeText(s) {
+  return String(s || "")
+    .toLowerCase()
+    .normalize("NFD").replace(/[\u0300-\u036f]/g, "")  // strip accents (ES-friendly)
+    .replace(/[^a-z0-9\s]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function scoreEntry(queryNorm, entry) {
+  var score = 0;
+  var words = queryNorm.split(" ");
+  (entry.keywords || []).forEach(function (kw) {
+    var k = normalizeText(kw);
+    if (!k) return;
+    if (k.indexOf(" ") !== -1) {            // phrase keyword
+      if (queryNorm.indexOf(k) !== -1) score += 3;
+    } else if (words.indexOf(k) !== -1) {   // exact word
+      score += 2;
+    } else if (k.length >= 4 && queryNorm.indexOf(k) !== -1) { // stem-ish substring
+      score += 1;
+    }
+  });
+  // Small bonus when the query closely matches the canonical question.
+  var qWords = normalizeText(entry.q).split(" ").filter(function (w) { return w.length > 3; });
+  qWords.forEach(function (w) { if (words.indexOf(w) !== -1) score += 0.5; });
+  return score;
+}
+
+/* Returns { entry, score } for the best match, or null (→ fallback/handoff).
+   Threshold: at least one real keyword hit (score >= 2). */
+function findBestAnswer(query, faqData) {
+  var q = normalizeText(query);
+  if (!q) return null;
+  for (var i = 0; i < HANDOFF_ONLY_PATTERNS.length; i++) {
+    if (HANDOFF_ONLY_PATTERNS[i].test(query)) return null; // advice-seeking → handoff
+  }
+  var best = null, bestScore = 0;
+  (faqData || FAQ_DATA).forEach(function (entry) {
+    var s = scoreEntry(q, entry);
+    if (s > bestScore) { bestScore = s; best = entry; }
+  });
+  return bestScore >= 2 ? { entry: best, score: bestScore } : null;
+}
+
+function answerFor(query) {
+  var hit = findBestAnswer(query, FAQ_DATA);
+  return hit ? hit.entry.a : FALLBACK_TEXT;
+}
+
+/* ============================================================
+   UI (browser only — guarded so Node can load the logic above)
+   ============================================================ */
+if (typeof document !== "undefined") {
+  (function () {
+    var chat = document.getElementById("chat");
+    var chipsEl = document.getElementById("chips");
+    var form = document.getElementById("composer");
+    var input = document.getElementById("input");
+
+    var initial = (BUSINESS.name || "?").replace(/^\{\{.*\}\}$/, "A").trim().charAt(0).toUpperCase() || "A";
+    document.getElementById("avatarInitial").textContent = initial;
+
+    function scrollDown() { chat.scrollTop = chat.scrollHeight; }
+
+    function addBubble(text, who) {
+      var row = document.createElement("div");
+      row.className = "row " + who;
+      var bubble = document.createElement("div");
+      bubble.className = "bubble";
+      bubble.textContent = text; // textContent only — never inject HTML from data/input
+      row.appendChild(bubble);
+      chat.appendChild(row);
+      scrollDown();
+      return row;
+    }
+
+    function botReply(text) {
+      var typing = addBubble("", "bot");
+      typing.firstChild.className = "bubble typing";
+      typing.firstChild.innerHTML = "<i></i><i></i><i></i>";
+      setTimeout(function () {
+        typing.remove();
+        addBubble(text, "bot");
+      }, 550);
+    }
+
+    function ask(text) {
+      var q = String(text || "").trim();
+      if (!q) return;
+      addBubble(q, "user");
+      botReply(answerFor(q));
+    }
+
+    SUGGESTED_QUESTIONS.forEach(function (q) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "chip";
+      b.textContent = q;
+      b.addEventListener("click", function () { ask(q); });
+      chipsEl.appendChild(b);
+    });
+
+    document.getElementById("handoffBtn").addEventListener("click", function () {
+      addBubble(BUSINESS.handoffLabel, "user");
+      botReply(BUSINESS.handoffText);
+    });
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      ask(input.value);
+      input.value = "";
+      input.focus();
+    });
+
+    addBubble(BUSINESS.greeting, "bot");
+  })();
+}
+
+/* Node export for testing the matching logic (inert in browsers). */
+if (typeof module !== "undefined" && module.exports) {
+  module.exports = {
+    BUSINESS: BUSINESS, FAQ_DATA: FAQ_DATA, SUGGESTED_QUESTIONS: SUGGESTED_QUESTIONS,
+    FALLBACK_TEXT: FALLBACK_TEXT, normalizeText: normalizeText,
+    scoreEntry: scoreEntry, findBestAnswer: findBestAnswer, answerFor: answerFor
+  };
+}
+</script>
+</body>
+</html>
