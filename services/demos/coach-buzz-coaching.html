@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Buzz Coaching — demo funnel concept</title>
+<style>
+:root{--bg:#fbf6ec;--ink:#241a08;--acc:#d97706;--deep:#3b2a0a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+.banner{background:var(--ink);color:var(--bg);text-align:center;padding:10px 16px;font-size:12.5px;letter-spacing:.05em;font-weight:600}
+nav{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:14px 22px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid #00000014}
+nav .brand{font-family:Georgia,'Times New Roman',serif;font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:14px}
+nav a.book{background:var(--acc);color:#fff;text-decoration:none;padding:10px 22px;border-radius:999px;font-weight:700;font-size:15px;box-shadow:0 8px 20px #0003}
+.wrap{max-width:1020px;margin:0 auto;padding:0 20px 90px}
+.hero{position:relative;overflow:hidden;border-radius:28px;margin:26px 0;padding:64px 34px 54px;color:#fff;background:linear-gradient(135deg,var(--deep),var(--acc) 135%)}
+.hero::after{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:#ffffff1f;right:-140px;top:-160px}
+.hero .tag{text-transform:uppercase;letter-spacing:.2em;font-size:12.5px;font-weight:700;opacity:.92;position:relative;z-index:1}
+.hero h1{font-family:Georgia,serif;font-size:clamp(36px,6.4vw,60px);line-height:1.06;margin:14px 0;max-width:660px;position:relative;z-index:1}
+.hero p{font-size:19px;max-width:610px;opacity:.96;position:relative;z-index:1}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px;position:relative;z-index:1}
+.hero .ctas a{text-decoration:none;padding:15px 30px;border-radius:999px;font-weight:700;font-size:16px}
+.cta-main{background:#fff;color:var(--deep)}
+.cta-ghost{border:2px solid #ffffffaa;color:#fff}
+.trust{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px;position:relative;z-index:1}
+.trust span{background:#ffffff22;border:1px solid #ffffff44;padding:8px 16px;border-radius:999px;font-size:14px;font-weight:600}
+.card{background:#fff;border:1px solid #00000010;border-radius:24px;padding:34px;margin:26px 0;box-shadow:0 18px 44px #00000014}
+.card h2,section>h2{font-family:Georgia,serif;font-size:clamp(26px,4vw,36px);margin:0 0 10px;line-height:1.15}
+.lead-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center}
+@media(max-width:720px){.lead-grid{grid-template-columns:1fr}.hero{padding:46px 24px 40px}}
+label{display:block;font-size:13px;font-weight:700;margin:16px 0 6px;letter-spacing:.03em}
+input{width:100%;padding:15px;border:1.5px solid #00000026;border-radius:14px;font-size:16px;background:var(--bg)}
+button.cta{margin-top:20px;background:var(--acc);color:#fff;border:0;border-radius:999px;padding:16px 30px;font-size:16.5px;font-weight:700;cursor:pointer;width:100%;box-shadow:0 10px 24px #0003;transition:transform .15s}
+button.cta:hover{transform:translateY(-2px)}
+.msg{color:var(--acc);font-weight:700;min-height:24px;margin-top:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:16px;margin:20px 0}
+.grid article{background:#fff;border-radius:20px;padding:26px;border-top:5px solid var(--acc);box-shadow:0 12px 30px #00000010}
+.grid h3{margin:0 0 8px;font-size:18px}
+.grid p{margin:0;opacity:.85}
+.prices{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:20px 0}
+.price{background:linear-gradient(160deg,var(--deep),var(--acc) 150%);color:#fff;border-radius:22px;padding:28px}
+.price .amt{font-family:Georgia,serif;font-size:38px;font-weight:700}
+.price .what{opacity:.94}
+.slot{margin:6px 6px 0 0;padding:13px 20px;border-radius:999px;border:2px solid var(--acc);background:#fff;color:var(--ink);cursor:pointer;font-size:15.5px;font-weight:600;min-height:48px}
+.slot[aria-pressed="true"]{background:var(--acc);color:#fff}
+details{background:#fff;border-radius:16px;padding:18px 22px;margin:12px 0;box-shadow:0 8px 22px #0000000d}
+summary{cursor:pointer;font-weight:700;font-size:16.5px}
+footer{padding:34px 0 20px;font-size:13.5px;opacity:.78;text-align:center}
+.stickybar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:none;gap:10px;padding:12px 16px;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(12px);border-top:1px solid #00000018}
+.stickybar a{flex:1;text-align:center;text-decoration:none;padding:15px;border-radius:999px;font-weight:700;font-size:15.5px}
+.stickybar .b1{background:var(--acc);color:#fff}.stickybar .b2{border:2px solid var(--acc);color:var(--deep)}
+@media(max-width:720px){.stickybar{display:flex}}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}
+.reveal.in{opacity:1;transform:none}
+</style></head><body>
+<div class="banner">DEMO CONCEPT — not a live page. Built from Buzz Coaching's public website to show a possible lead-magnet + booking funnel.</div>
+<nav><span class="brand">Buzz Coaching</span><a class="book" href="#book">Book free discovery call</a></nav>
+<div class="wrap">
+<section class="hero reveal"><div class="tag">One-to-one business coaching · London, Ballymena, Salford & video</div><h1>Performance on Purpose, for owners who want clarity.</h1><p>One-to-one coaching across personal, leadership, business and financial areas, with Andy Jackson — 60-minute sessions in person or by video, starting with a free 30-minute discovery call and your top three priorities in writing.</p>
+<div class="ctas"><a class="cta-main" href="#lead">Free Performance on Purpose starter scoresheet</a><a class="cta-ghost" href="#book">Book free discovery call</a></div>
+<div class="trust"><span>Free 30-minute discovery call</span><span>Reply within one business day</span><span>Personal from £295/month + VAT</span><span>Video or in person, same fee</span></div></section>
+<section class="card reveal" id="lead"><div class="lead-grid"><div><h2>Not ready for a call? Score where you stand first</h2><p>Get the free starter scoresheet: the money, time and mind questions behind Performance on Purpose, so you can see your starting position before a discovery call.</p></div>
+<form id="leadForm" data-done="Demo only — thanks, {name}. In the live version this would send it straight to your inbox and take you to booking."><label for="name">First name</label><input id="name" required autocomplete="given-name">
+<label for="email">Email</label><input id="email" type="email" required autocomplete="email">
+<button class="cta" type="submit">Free Performance on Purpose starter scoresheet</button><p class="msg" id="leadMsg" role="status"></p></form></div></section>
+<section class="reveal"><h2>What you get</h2><div class="grid"><article><h3>Personal coaching</h3><p>How you think, decide and lead yourself — mindset, energy and clarity.</p></article><article><h3>Leadership coaching</h3><p>Delegation, accountability and results through others.</p></article><article><h3>Business coaching</h3><p>Where the business is, what you want to change, and the priorities that matter.</p></article><article><h3>Financial coaching</h3><p>Real confidence with your numbers, close to your cashflow — with the Buzz Accounting team.</p></article></div><div class="prices"><div class="price"><div class="amt">From £295 / month + VAT</div><div class="what">Personal Coaching, one 60-minute session a month (quarterly from £99/month + VAT)</div></div><div class="price"><div class="amt">From £695 / month + VAT</div><div class="what">Leadership Coaching or Financial Coaching, monthly (quarterly from £235/month + VAT)</div></div><div class="price"><div class="amt">From £795 / month + VAT</div><div class="what">Business Coaching, monthly (quarterly from £265/month + VAT); stop at any time</div></div></div><p>Prices exactly as published on their London page, plus VAT, billed monthly. The discovery call itself is free.</p></section>
+<section class="card reveal" id="book" data-done="Demo: slot selected — {slot}. In the live version this would book into the real calendar."><h2>Book your free 30-minute discovery call</h2><p>Ten minutes on where the business is now, ten on where you want it to get to, ten on whether coaching is the right instrument for the gap. Pick a time. Demo calendar — times are illustrative.</p>
+<div id="slots"><button type="button" class="slot" data-slot="Mon 10:00">Mon 10:00</button><button type="button" class="slot" data-slot="Tue 14:30">Tue 14:30</button><button type="button" class="slot" data-slot="Wed 09:30">Wed 09:30</button><button type="button" class="slot" data-slot="Thu 16:00">Thu 16:00</button><button type="button" class="slot" data-slot="Fri 11:00">Fri 11:00</button></div><p class="msg" id="bookMsg" role="status"></p></section>
+<section class="reveal"><h2>FAQ</h2><details><summary>Will you try to sell me something?</summary><p>No — if coaching is not the right step, they say so, and point you to a bookkeeper, recruiter or solicitor first if that's what you need.</p></details><details><summary>Do I have to come to an office?</summary><p>No. Most coaching runs by video; in-person is available by appointment and the fee is the same.</p></details><details><summary>Do I need to prepare?</summary><p>Two numbers help: roughly what the business turned over last year, and roughly how many hours you worked last week.</p></details></section>
+<footer>Demo concept only. Not affiliated with or endorsed by Buzz Coaching. No testimonials or results are claimed.</footer></div>
+<div class="stickybar"><a class="b1" href="#lead">Free Performance on Purpose starter scoresheet</a><a class="b2" href="#book">Book free discovery call</a></div>
+<script>
+var f=document.getElementById('leadForm');
+f.addEventListener('submit',function(e){e.preventDefault();
+var n=document.getElementById('name').value.trim();
+document.getElementById('leadMsg').textContent=f.dataset.done.replace('{name}',n);});
+document.querySelectorAll('.slot').forEach(function(b){b.setAttribute('aria-pressed','false');
+b.addEventListener('click',function(){
+document.querySelectorAll('.slot').forEach(function(x){x.setAttribute('aria-pressed','false');});
+b.setAttribute('aria-pressed','true');
+document.getElementById('bookMsg').textContent=document.getElementById('book').dataset.done.replace('{slot}',b.dataset.slot);});});
+var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+</script></body></html>
