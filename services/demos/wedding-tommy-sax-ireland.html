@@ -1,0 +1,38 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tommy Sax Ireland — Wedding sax + DJ · Ireland (demo concept)</title>
+<style>
+*{box-sizing:border-box;margin:0}body{font-family:Georgia,'Times New Roman',serif;background:#120e18;color:#f6eedd}
+.banner{background:#f6eedd;color:#120e18;text-align:center;padding:10px;font-family:Arial;font-size:13px;letter-spacing:.04em}
+.hero{padding:72px 24px 56px;text-align:center;background:linear-gradient(160deg,#2e2440,#120e18 70%)}
+.eyebrow{font-family:Arial;letter-spacing:.28em;text-transform:uppercase;font-size:12px;color:#e0a83c}
+h1{font-size:clamp(38px,7vw,72px);font-weight:400;margin:14px 0}
+.hero p{font-size:clamp(18px,3vw,26px);font-style:italic;max-width:720px;margin:0 auto 14px}
+.sub{font-family:Arial;font-size:15px;opacity:.8}
+.btn{display:inline-block;margin-top:28px;background:#e0a83c;color:#fff;padding:16px 34px;border-radius:999px;
+text-decoration:none;font-family:Arial;font-weight:700}
+section{max-width:1040px;margin:0 auto;padding:48px 24px}
+h2{font-weight:400;font-size:34px;text-align:center;margin-bottom:28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.pkg{background:#ffffff88;border:1px solid #e0a83c55;border-radius:20px;padding:26px}
+.pkg b{font-size:22px}.pkg span{display:block;font-family:Arial;color:#e0a83c;margin:8px 0;text-transform:uppercase;font-size:12px;letter-spacing:.15em}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.tile{height:180px;border-radius:16px;background:linear-gradient(150deg,#e0a83c,#2e2440)}
+.tile:nth-child(2){background:linear-gradient(150deg,#2e2440,#e0a83c)}
+.tile:nth-child(3){background:linear-gradient(150deg,#f6eedd,#e0a83c)}
+.tile:nth-child(4){background:linear-gradient(150deg,#e0a83c,#f6eedd)}
+form{max-width:560px;margin:0 auto;display:grid;gap:12px}
+input{padding:15px;border-radius:12px;border:1px solid #e0a83c66;font-size:16px;background:#fff}
+button{background:#f6eedd;color:#120e18;padding:16px;border:0;border-radius:999px;font-size:16px;font-weight:700;cursor:pointer}
+.wa{position:fixed;bottom:18px;right:18px;background:#25d366;color:#fff;padding:14px 22px;border-radius:999px;
+text-decoration:none;font-family:Arial;font-weight:700;box-shadow:0 8px 24px #0003}
+footer{text-align:center;padding:36px;font-family:Arial;font-size:13px;opacity:.75}
+</style></head><body>
+<div class="banner">Demo concept — example booking page, not the official website.</div>
+<header class="hero"><div class="eyebrow">Wedding sax + DJ · Ireland</div><h1>Tommy Sax Ireland</h1>
+<p>Check your 2027/28 date in one minute — no DM needed.</p><div class="sub">Live sax, DJ & percussion · LED light-up sax show · 20+ years' experience</div><br><a class="btn" href="#date">Check my date</a></header>
+<section><h2>Packages</h2><div class="grid"><div class="pkg"><b>Sax solo</b><span>example</span><p>1–2 hours of live sax for drinks reception or dinner</p></div><div class="pkg"><b>Sax & DJ duo</b><span>example</span><p>Live sax over a specialist DJ set, up to 4 hours</p></div><div class="pkg"><b>Sax, DJ & percussion</b><span>example</span><p>The full party trio — packed dance floor all night</p></div></div></section>
+<section><h2>Gallery</h2><div class="gal"><div class="tile"></div><div class="tile"></div><div class="tile"></div><div class="tile"></div></div></section>
+<section id="date"><h2>Check my date</h2><form onsubmit="event.preventDefault();var d=this.querySelector('input').value;document.getElementById('result').style.display='block';document.getElementById('result').textContent=d?('Thanks! Checking '+d+' — in the live version this lands straight in our inbox/WhatsApp and we reply with availability + quote. (Demo)'):'Pick a date above and we will check it. (Demo)'"><input type="date" aria-label="Your date"><input placeholder="Venue / county"><input placeholder="Which package?"><input placeholder="Email / WhatsApp"><button>Check my date</button></form><p id="result" style="display:none;max-width:560px;margin:16px auto 0;padding:16px;border-radius:14px;background:#ffffff99;font-family:Arial;text-align:center"></p></section>
+<footer>Tommy Sax Ireland · Dublin · Demo concept — example booking page, not the official website.</footer>
+<a class="wa" href="#date">Book on WhatsApp</a></body></html>
